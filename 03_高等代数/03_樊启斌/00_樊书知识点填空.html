@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资料源 · 樊书高等代数知识点填空</title>
+<link rel="stylesheet" href="../01_高代-考纲课本/_html_assets/katex/katex.min.css">
+<link rel="stylesheet" href="../01_高代-考纲课本/_html_assets/guide.css">
+<link rel="stylesheet" href="../../02_数学分析/01_数分-考纲课本/_html_assets/shell.css">
+<style>
+  :root { --fan-blue:#2563eb; --fan-green:#15803d; --fan-red:#b91c1c; }
+  .workbench { margin-top:18px; }
+  .modebar { position:sticky; top:0; z-index:8; background:var(--bg,#fff); border:1px solid var(--line); border-radius:12px; padding:12px; box-shadow:0 8px 18px rgba(15,23,42,.06); }
+  .chapter-tabs { display:flex; gap:7px; overflow-x:auto; padding-bottom:8px; }
+  .chapter-tab { display:flex; align-items:center; gap:7px; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:9px; padding:7px 10px; cursor:pointer; white-space:nowrap; font:inherit; }
+  .chapter-tab b { color:var(--fan-blue); } .chapter-tab em { color:var(--muted); font-style:normal; font-size:11px; }
+  .chapter-tab.active { background:var(--fan-blue); color:white; border-color:var(--fan-blue); } .chapter-tab.active b,.chapter-tab.active em { color:white; }
+  .chapter-tab.disabled { opacity:.48; }
+  .toolrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .toolrow input[type=search] { flex:1 1 280px; min-width:180px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:var(--card); color:var(--text); font:inherit; }
+  .filter-btn,.small-btn { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:7px; padding:6px 9px; cursor:pointer; font:inherit; font-size:12px; }
+  .filter-btn.active,.small-btn:hover { border-color:var(--fan-blue); color:var(--fan-blue); }
+  .statusline { color:var(--muted); font-size:12px; margin-left:auto; }
+  .chapter-panel { display:none; } .chapter-panel.active { display:block; }
+  .chapter-heading { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin:22px 0 12px; }
+  .chapter-heading h2 { display:inline; margin:0; } .chapter-heading .h2-no { margin-right:7px; }
+  .chapter-meta { display:inline-block; color:var(--muted); font-size:12px; margin:0 0 0 10px; }
+  .chapter-note { max-width:330px; color:var(--muted); font-size:12px; text-align:right; }
+  .cards { display:grid; gap:10px; }
+  .cloze-card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; transition:opacity .15s, border-color .15s; }
+  .cloze-card.hidden { display:none; } .cloze-card.flagged { border-left:4px solid #d97706; }
+  .card-top { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:7px; font-size:11px; color:var(--muted); }
+  .card-no { color:var(--fan-blue); font-weight:700; } .card-tag { background:rgba(37,99,235,.10); color:var(--fan-blue); border-radius:999px; padding:2px 7px; }
+  .priority { border-radius:999px; padding:2px 7px; } .p3 { background:rgba(185,28,28,.10); color:var(--fan-red); } .p2 { background:rgba(180,83,9,.10); color:#b45309; } .p1 { background:rgba(100,116,139,.12); color:#64748b; }
+  .source { margin-left:auto; }
+  .question { line-height:1.9; font-size:15px; }
+  .blank-wrap { display:inline-flex; align-items:center; vertical-align:baseline; margin:0 3px; }
+  .cloze-input { width:8.5em; min-width:3em; border:0; border-bottom:2px solid #94a3b8; outline:0; background:transparent; color:var(--text); font:inherit; text-align:center; padding:0 3px; }
+  .cloze-input:focus { border-color:var(--fan-blue); } .cloze-input.correct { border-color:var(--fan-green); color:var(--fan-green); } .cloze-input.wrong { border-color:var(--fan-red); color:var(--fan-red); }
+  .answer { display:none; color:var(--fan-green); font-weight:700; padding:0 4px; border-bottom:2px solid rgba(21,128,61,.35); }
+  .show-answers .cloze-input { display:none; } .show-answers .answer { display:inline; }
+  .card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; }
+  .review-mark { color:var(--muted); font-size:12px; margin-left:4px; display:inline-flex; align-items:center; gap:4px; }
+  .card-status { border:1px solid var(--line); border-radius:6px; padding:4px 6px; background:var(--card); color:var(--text); font:inherit; font-size:12px; }
+  .cloze-card.review-due { border-left:4px solid #d97706; } .cloze-card.recovered { border-left:4px solid var(--fan-green); }
+  .result { font-size:12px; color:var(--muted); }
+  .result.ref { color:var(--muted); }
+  .answer-line { display:none; margin-top:8px; color:var(--muted); font-size:12px; } .show-answers .answer-line { display:block; }
+  .disabled-box { padding:16px; background:var(--card); border:1px dashed var(--line); border-radius:10px; color:var(--muted); }
+  .legend { margin-top:11px; color:var(--muted); font-size:12px; }
+  .sourcebox { background:var(--card); border-left:3px solid var(--fan-blue); padding:10px 13px; border-radius:7px; font-size:13px; line-height:1.75; }
+  .site-home { position:fixed; left:18px; bottom:18px; z-index:20; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:7px 11px; font-size:12px; text-decoration:none; box-shadow:0 4px 12px rgba(15,23,42,.1); }
+  @media (max-width:760px) { .chapter-heading { display:block; } .chapter-note { text-align:left; margin-top:6px; } .source { width:100%; margin-left:0; } .question { font-size:14px; } .site-home { left:10px; bottom:10px; } }
+  @media print { .modebar,.site-home,.card-actions { display:none!important; } .chapter-panel { display:block!important; } .cloze-input { border-bottom:1px solid #222; } }
+</style>
+</head>
+<body>
+<header class="appbar"><div class="inner">
+  <nav class="pagenav">
+    <a href="../../00_AI/00_今日状态.html">今日状态</a>
+    <a href="../../00_AI/00_页面总入口.html">页面总入口</a>
+    <a href="../../00_AI/00_真题库.html">真题库</a>
+    <a href="../../00_AI/00_复习队列.html">复习队列</a>
+    <a href="00_樊书知识点填空.html" class="cur">樊书填空</a>
+  </nav>
+  <h1>考研资料与训练入口</h1>
+  <p class="sub">高代加难资料源 · 樊书知识点填空 · 状态保存在当前浏览器</p>
+</div></header>
+<div class="app">
+<aside class="sidebar">
+  <div class="sb-crumb">高等代数 · 资料源</div>
+  <div class="sb-title">樊书知识点填空</div>
+  <nav class="toc">
+    <a href="#workbench">填空工作台</a>
+    <a href="#rules">使用口径</a>
+    <a href="#source">来源与边界</a>
+  </nav>
+  <div class="sb-foot">用途：打开一章，闭卷补条件、结论和结构入口；答案只作核对，不自动计掌握。</div>
+</aside>
+<main class="content">
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-crumb">考研 · 高等代数 · 801 · 资料源</div>
+    <h1>樊书知识点填空</h1>
+    <p class="hero-sub">按《高等代数典型问题与方法》第1—9章的“基本理论与要点提示”压成可切换的填空卡，优先回收 801 结构题真正会调用的条件、判据和第一入口。</p>
+    <div class="hero-tags"><span class="tag">樊书 OCR 677 页</span><span class="tag">A/B/C 重点分层</span><span class="tag">输入与回收状态仅存本机</span></div>
+  </div>
+</header>
+<div class="wrap">
+<section id="workbench" class="workbench">
+  <div class="modebar">
+    <div class="chapter-tabs"><button class="chapter-tab" data-chapter="c1" type="button"><b>01</b><span>多项式</span><em>11</em></button><button class="chapter-tab" data-chapter="c2" type="button"><b>02</b><span>行列式</span><em>10</em></button><button class="chapter-tab" data-chapter="c3" type="button"><b>03</b><span>线性方程组</span><em>10</em></button><button class="chapter-tab" data-chapter="c4" type="button"><b>04</b><span>矩阵</span><em>10</em></button><button class="chapter-tab" data-chapter="c5" type="button"><b>05</b><span>线性空间</span><em>10</em></button><button class="chapter-tab" data-chapter="c6" type="button"><b>06</b><span>线性变换</span><em>10</em></button><button class="chapter-tab" data-chapter="c7" type="button"><b>07</b><span>Jordan 标准形</span><em>10</em></button><button class="chapter-tab" data-chapter="c8" type="button"><b>08</b><span>二次型与实对称矩阵</span><em>10</em></button><button class="chapter-tab" data-chapter="c9" type="button"><b>09</b><span>欧氏空间</span><em>10</em></button><button class="chapter-tab disabled" data-chapter="c10" type="button"><b>10</b><span>竞赛试题集萃（不纳入801主线）</span><em>0</em></button></div>
+    <div class="toolrow">
+      <input id="search" type="search" placeholder="搜索本章知识点、标签或题源…">
+      <button class="filter-btn active" data-level="all" type="button">全部</button>
+      <button class="filter-btn" data-level="3" type="button">A档·必回</button>
+      <button class="filter-btn" data-level="2" type="button">B档·常用</button>
+      <button class="filter-btn" data-level="1" type="button">C档·补充</button>
+      <button class="filter-btn" id="show-all" type="button">本章全显答案</button>
+      <button class="filter-btn" id="hide-all" type="button">本章隐藏答案</button>
+      <button class="filter-btn" id="random-card" type="button">抽一条</button>
+      <span class="statusline" id="statusline"></span>
+    </div>
+    <div class="legend">A档＝结构题高频接口；B档＝基础判据与常用定理；C档＝低频/扩展。机器匹配只作形式参考，最终由你自行判定。三个选项就是：这次没做对；这次做对了，过几天再做；过几天再做也对。</div>
+  </div>
+  <div id="panels"><section class="chapter-panel" data-chapter="c1" id="c1">
+  <div class="chapter-heading"><div><span class="h2-no">01</span><h2>多项式</h2><p class="chapter-meta">书内 p2–65 · 11 张填空卡</p></div><div class="chapter-note">本章重点：基础定义与接口，按需回收</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c1-01" data-level="3" data-search="设 f(x)、g(x)∈K[x] 且 g(x)≠0，则存在唯一的 q(x)、r(x) 使 f(x)={{1}}，并且 r=0 或 {{2}}。 整除 樊书 §1.1，p2–6">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">整除</span><span class="priority p3">A档·必回</span><span class="source">樊书 §1.1，p2–6</span></div>
+  <div class="question">设 f(x)、g(x)∈K[x] 且 g(x)≠0，则存在唯一的 q(x)、r(x) 使 f(x)=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，并且 r=0 或 <span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;q(x)g(x)+r(x)&quot;,&quot;deg r &lt; deg g&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-02" data-level="2" data-search="在 K[x] 中，f|g 且 g|f 的充要条件是存在 {{1}} 使 {{2}}。 整除 樊书 §1.1，p6">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">整除</span><span class="priority p2">B档·常用</span><span class="source">樊书 §1.1，p6</span></div>
+  <div class="question">在 K[x] 中，f|g 且 g|f 的充要条件是存在 <span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span> 使 <span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;c∈K 且 c≠0&quot;,&quot;f(x)=c g(x)&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-03" data-level="2" data-search="若 g|fᵢ（i=1,…,s），则对任意 uᵢ(x)∈K[x]，有 g|{{1}}；这说明整除性对多项式的{{2}}保持。 整除 樊书 §1.1，p6–7">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">整除</span><span class="priority p2">B档·常用</span><span class="source">樊书 §1.1，p6–7</span></div>
+  <div class="question">若 g|fᵢ（i=1,…,s），则对任意 uᵢ(x)∈K[x]，有 g|<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；这说明整除性对多项式的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>保持。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;Σuᵢ(x)fᵢ(x)&quot;,&quot;线性组合&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-04" data-level="2" data-search="f、g 互素的 Bézout 判据是：存在 u、v∈K[x] 使 {{1}}；等价地，它们的最大公因式是 {{2}}。 互素 樊书 §1.2，p7–16">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">互素</span><span class="priority p2">B档·常用</span><span class="source">樊书 §1.2，p7–16</span></div>
+  <div class="question">f、g 互素的 Bézout 判据是：存在 u、v∈K[x] 使 <span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；等价地，它们的最大公因式是 <span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;u f+v g=1&quot;,&quot;1（或任意非零常数的首一化）&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-05" data-level="2" data-search="若 d=(f,g)，则 d 是 f、g 的{{1}}，且 f、g 的任意公共因式都{{2}}。 最大公因式 樊书 §1.2，p7–16">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">最大公因式</span><span class="priority p2">B档·常用</span><span class="source">樊书 §1.2，p7–16</span></div>
+  <div class="question">若 d=(f,g)，则 d 是 f、g 的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，且 f、g 的任意公共因式都<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;首一最大公因式&quot;,&quot;整除 d&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-06" data-level="3" data-search="在特征为0的数域上，不可约多项式 p 是 f 的重因式，当且仅当 p|{{1}}；α 是 f 的 k 重根，当且仅当 (x−α)^k|f 且 (x−α)^(k+1){{2}}f。 重根 樊书 §1.3，p17–25">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">重根</span><span class="priority p3">A档·必回</span><span class="source">樊书 §1.3，p17–25</span></div>
+  <div class="question">在特征为0的数域上，不可约多项式 p 是 f 的重因式，当且仅当 p|<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；α 是 f 的 k 重根，当且仅当 (x−α)^k|f 且 (x−α)^(k+1)<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>f。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;(f,f′)&quot;,&quot;不整除&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-07" data-level="2" data-search="若 K⊂K̄ 且 f、g∈K[x]，则 g|f 在 K[x] 中成立，当且仅当它在 K̄[x] 中{{1}}；但多项式的{{2}}可能随数域扩张而改变。 系数域 樊书 §1.1、§1.3，p6、p17">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">系数域</span><span class="priority p2">B档·常用</span><span class="source">樊书 §1.1、§1.3，p6、p17</span></div>
+  <div class="question">若 K⊂K̄ 且 f、g∈K[x]，则 g|f 在 K[x] 中成立，当且仅当它在 K̄[x] 中<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；但多项式的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>可能随数域扩张而改变。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;成立&quot;,&quot;不可约性&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-08" data-level="3" data-search="高斯引理的常用形式：本原多项式的乘积仍是{{1}}；一个本原多项式在 Z[x] 中不可约，当且仅当它在 Q[x] 中{{2}}。 整系数 樊书 §1.4，p26–38">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">整系数</span><span class="priority p3">A档·必回</span><span class="source">樊书 §1.4，p26–38</span></div>
+  <div class="question">高斯引理的常用形式：本原多项式的乘积仍是<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；一个本原多项式在 Z[x] 中不可约，当且仅当它在 Q[x] 中<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;本原多项式&quot;,&quot;不可约&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-09" data-level="2" data-search="艾森斯坦判别法中，若素数 p 整除最高次项以下的全部系数、p² 不整除常数项，且 p{{1}}最高次项系数，则多项式在 Q[x] 中{{2}}。 不可约 樊书 §1.4，p26–38">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">不可约</span><span class="priority p2">B档·常用</span><span class="source">樊书 §1.4，p26–38</span></div>
+  <div class="question">艾森斯坦判别法中，若素数 p 整除最高次项以下的全部系数、p² 不整除常数项，且 p<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>最高次项系数，则多项式在 Q[x] 中<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;不整除&quot;,&quot;不可约&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-10" data-level="2" data-search="若 α 是 f 的 k 重根，则 f(α)、f′(α)、…、f^(k−1)(α) 均为{{1}}，而 f^({{2}})(α)≠0。 根与重根 樊书 §1.3，p17–25">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">根与重根</span><span class="priority p2">B档·常用</span><span class="source">樊书 §1.3，p17–25</span></div>
+  <div class="question">若 α 是 f 的 k 重根，则 f(α)、f′(α)、…、f^(k−1)(α) 均为<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，而 f^(<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>)(α)≠0。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;0&quot;,&quot;k&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c1-11" data-level="1" data-search="多元多项式的总次数是各项中指数和的{{1}}；对称多项式常通过基本对称多项式进行{{2}}。 多元多项式 樊书 §1.5，p39–50">
+  <div class="card-top"><span class="card-no">11</span><span class="card-tag">多元多项式</span><span class="priority p1">C档·补充</span><span class="source">樊书 §1.5，p39–50</span></div>
+  <div class="question">多元多项式的总次数是各项中指数和的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；对称多项式常通过基本对称多项式进行<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;最大值&quot;,&quot;表示（或化简）&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c2" id="c2">
+  <div class="chapter-heading"><div><span class="h2-no">02</span><h2>行列式</h2><p class="chapter-meta">书内 p66–125 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c2-01" data-level="3" data-search="行列式对每一行（列）都是{{1}}函数；交换两行（列）变号；两行（列）相同或成比例时，行列式等于{{2}}。 性质 樊书 §2.1，p66–75">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">性质</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.1，p66–75</span></div>
+  <div class="question">行列式对每一行（列）都是<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>函数；交换两行（列）变号；两行（列）相同或成比例时，行列式等于<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;线性&quot;,&quot;0&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-02" data-level="2" data-search="余子式 Mᵢⱼ 是删去第 i 行第 j 列所得行列式；代数余子式 Aᵢⱼ=({{1}})^(i+j)Mᵢⱼ。按第 i 行展开：det A={{2}}。 余子式 樊书 §2.1，p66–75">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">余子式</span><span class="priority p2">B档·常用</span><span class="source">樊书 §2.1，p66–75</span></div>
+  <div class="question">余子式 Mᵢⱼ 是删去第 i 行第 j 列所得行列式；代数余子式 Aᵢⱼ=(<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>)^(i+j)Mᵢⱼ。按第 i 行展开：det A=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;−1&quot;,&quot;Σⱼ aᵢⱼAᵢⱼ&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-03" data-level="3" data-search="异行代数余子式恒等式：当 i≠j 时，Σₖ aᵢₖAⱼₖ={{1}}；证明时可把第 j 行替换成第 i 行，使新行列式出现{{2}}。 余子式 樊书 §2.1，p72–78">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">余子式</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.1，p72–78</span></div>
+  <div class="question">异行代数余子式恒等式：当 i≠j 时，Σₖ aᵢₖAⱼₖ=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；证明时可把第 j 行替换成第 i 行，使新行列式出现<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;0&quot;,&quot;两行相同&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-04" data-level="3" data-search="行列式乘法规则是 det(AB)={{1}}；若 A 可逆，则 det(A⁻¹)={{2}}。 乘法规则 樊书 §2.1，p79–84">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">乘法规则</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.1，p79–84</span></div>
+  <div class="question">行列式乘法规则是 det(AB)=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；若 A 可逆，则 det(A⁻¹)=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;det A·det B&quot;,&quot;1/det A&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-05" data-level="3" data-search="Laplace 按 k 行（列）展开，本质是把行列式写成所选 k 阶子式与其{{1}}的乘积之和；结构题中应先选含有{{2}}的行或列。 Laplace 樊书 §2.1，p80–84">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">Laplace</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.1，p80–84</span></div>
+  <div class="question">Laplace 按 k 行（列）展开，本质是把行列式写成所选 k 阶子式与其<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>的乘积之和；结构题中应先选含有<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>的行或列。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;互补代数余子式&quot;,&quot;大量0&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-06" data-level="3" data-search="n 阶 Vandermonde 行列式的值为 ∏_{1≤j&lt;i≤n}({{1}})；看到 1、x、x²、… 的行（列）结构时，应优先考虑{{2}}。 Vandermonde 樊书 §2.2，p84–93">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">Vandermonde</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.2，p84–93</span></div>
+  <div class="question">n 阶 Vandermonde 行列式的值为 ∏_{1≤j&lt;i≤n}(<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>)；看到 1、x、x²、… 的行（列）结构时，应优先考虑<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;xᵢ−xⱼ&quot;,&quot;Vandermonde 公式&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-07" data-level="3" data-search="三对角结构行列式通常先设 Dₙ，再写出 D₁、D₂，最后得到含 Dₙ₋₁ 与 Dₙ₋₂ 的{{1}}；没有初值就不能完成{{2}}。 结构行列式 樊书 §2.1、§2.4，p76–124">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">结构行列式</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.1、§2.4，p76–124</span></div>
+  <div class="question">三对角结构行列式通常先设 Dₙ，再写出 D₁、D₂，最后得到含 Dₙ₋₁ 与 Dₙ₋₂ 的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；没有初值就不能完成<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;递推式&quot;,&quot;递推闭合&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-08" data-level="3" data-search="含参数的行列式若取某些特殊参数使两行（列）相同，可先得到必有{{1}}；再由总次数或最高次项确定前面的{{2}}。 结构行列式 樊书 §2.4，p104–124">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">结构行列式</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.4，p104–124</span></div>
+  <div class="question">含参数的行列式若取某些特殊参数使两行（列）相同，可先得到必有<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；再由总次数或最高次项确定前面的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;因子&quot;,&quot;常数&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-09" data-level="3" data-search="对形如 xE+uvᵀ 的矩阵，常用结果 det(xE+uvᵀ)={{1}}；它把 n 阶行列式降为一个{{2}}阶行列式。 秩一修正 樊书 §2.4，p104–124">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">秩一修正</span><span class="priority p3">A档·必回</span><span class="source">樊书 §2.4，p104–124</span></div>
+  <div class="question">对形如 xE+uvᵀ 的矩阵，常用结果 det(xE+uvᵀ)=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；它把 n 阶行列式降为一个<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>阶行列式。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;x^(n−1)(x+vᵀu)&quot;,&quot;一&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c2-10" data-level="2" data-search="结构型行列式的第一问不是“直接展开”，而是先判断目标：制造 0、{{1}}、递推、因式分解或提取{{2}}。 做题入口 樊书 §2.1、§2.4，p66–124">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">做题入口</span><span class="priority p2">B档·常用</span><span class="source">樊书 §2.1、§2.4，p66–124</span></div>
+  <div class="question">结构型行列式的第一问不是“直接展开”，而是先判断目标：制造 0、<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>、递推、因式分解或提取<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;降阶&quot;,&quot;最高次项&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c3" id="c3">
+  <div class="chapter-heading"><div><span class="h2-no">03</span><h2>线性方程组</h2><p class="chapter-meta">书内 p127–186 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c3-01" data-level="3" data-search="向量组的秩等于其{{1}}的秩，也等于{{2}}中主元的个数。 秩 樊书 §3.1，p127–137">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">秩</span><span class="priority p3">A档·必回</span><span class="source">樊书 §3.1，p127–137</span></div>
+  <div class="question">向量组的秩等于其<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>的秩，也等于<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>中主元的个数。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;极大无关组所含向量数&quot;,&quot;对应矩阵&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-02" data-level="3" data-search="若 A 的列向量作为向量组，则行变换后阶梯形矩阵的主元列下标对应的列，应回到{{1}}中选取；不能直接把变换后矩阵的列当成原向量组的极大无关组。 秩 樊书 §3.1，p127–137">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">秩</span><span class="priority p3">A档·必回</span><span class="source">樊书 §3.1，p127–137</span></div>
+  <div class="question">若 A 的列向量作为向量组，则行变换后阶梯形矩阵的主元列下标对应的列，应回到<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>中选取；不能直接把变换后矩阵的列当成原向量组的极大无关组。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;原矩阵 A&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-03" data-level="2" data-search="m 个 n 维向量在 m&gt;{{1}} 时必线性相关；一个向量组线性无关，当且仅当它所含向量个数等于它的{{2}}。 线性相关 樊书 §3.1，p127–137">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">线性相关</span><span class="priority p2">B档·常用</span><span class="source">樊书 §3.1，p127–137</span></div>
+  <div class="question">m 个 n 维向量在 m&gt;<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span> 时必线性相关；一个向量组线性无关，当且仅当它所含向量个数等于它的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;n&quot;,&quot;秩&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-04" data-level="3" data-search="对 n 元方程组 Ax=b，若 det A≠0，则 A 可逆，方程组有唯一解；Cramer 法则中 xᵢ={{1}}/det A，其中 Δᵢ 用 b 替换 A 的第{{2}}列。 Cramer 法则 樊书 §3.2，p138–147">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">Cramer 法则</span><span class="priority p3">A档·必回</span><span class="source">樊书 §3.2，p138–147</span></div>
+  <div class="question">对 n 元方程组 Ax=b，若 det A≠0，则 A 可逆，方程组有唯一解；Cramer 法则中 xᵢ=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>/det A，其中 Δᵢ 用 b 替换 A 的第<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>列。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;Δᵢ&quot;,&quot;i&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-05" data-level="3" data-search="齐次方程组 Ax=0 有非零解的充要条件是 rank A{{1}}未知量个数 n；其解空间维数为{{2}}。 齐次组 樊书 §3.3，p148–168">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">齐次组</span><span class="priority p3">A档·必回</span><span class="source">樊书 §3.3，p148–168</span></div>
+  <div class="question">齐次方程组 Ax=0 有非零解的充要条件是 rank A<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>未知量个数 n；其解空间维数为<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;&lt;&quot;,&quot;n−rank A&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-06" data-level="3" data-search="齐次方程组的基础解系必须满足：向量组线性无关，且能表示该方程组的{{1}}；基础解系中向量的个数等于解空间的{{2}}。 基础解系 樊书 §3.3，p148–168">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">基础解系</span><span class="priority p3">A档·必回</span><span class="source">樊书 §3.3，p148–168</span></div>
+  <div class="question">齐次方程组的基础解系必须满足：向量组线性无关，且能表示该方程组的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；基础解系中向量的个数等于解空间的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;全部解&quot;,&quot;维数&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-07" data-level="3" data-search="非齐次方程组 Ax=b 有解的充要条件是 rank A={{1}}；有唯一解还需 rank A={{2}}（n 为未知量个数）。 相容性 樊书 §3.4，p169–181">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">相容性</span><span class="priority p3">A档·必回</span><span class="source">樊书 §3.4，p169–181</span></div>
+  <div class="question">非齐次方程组 Ax=b 有解的充要条件是 rank A=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；有唯一解还需 rank A=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>（n 为未知量个数）。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;rank(A|b)&quot;,&quot;n&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-08" data-level="3" data-search="非齐次方程组的通解可写为 x={{1}}+η，其中 x₀ 是一个特解，η 遍历齐次方程组 Ax=0 的{{2}}。 解的结构 樊书 §3.4，p169–181">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">解的结构</span><span class="priority p3">A档·必回</span><span class="source">樊书 §3.4，p169–181</span></div>
+  <div class="question">非齐次方程组的通解可写为 x=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>+η，其中 x₀ 是一个特解，η 遍历齐次方程组 Ax=0 的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;x₀&quot;,&quot;解空间&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-09" data-level="2" data-search="非齐次方程组两个解之差一定是对应齐次方程组的解；因此非齐次解集是齐次解空间的一个{{1}}，而不是通常意义下的{{2}}。 解集 樊书 §3.4，p169–181">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">解集</span><span class="priority p2">B档·常用</span><span class="source">樊书 §3.4，p169–181</span></div>
+  <div class="question">非齐次方程组两个解之差一定是对应齐次方程组的解；因此非齐次解集是齐次解空间的一个<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，而不是通常意义下的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;平移（仿射平面）&quot;,&quot;子空间&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c3-10" data-level="2" data-search="方程组题、矩阵秩题和向量组题可以互相翻译：核心始终是{{1}}、{{2}}与解空间结构。 结构翻译 樊书 §3.1–§3.4，p127–181">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">结构翻译</span><span class="priority p2">B档·常用</span><span class="source">樊书 §3.1–§3.4，p127–181</span></div>
+  <div class="question">方程组题、矩阵秩题和向量组题可以互相翻译：核心始终是<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>、<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>与解空间结构。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;秩&quot;,&quot;线性相关性&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c4" id="c4">
+  <div class="chapter-heading"><div><span class="h2-no">04</span><h2>矩阵</h2><p class="chapter-meta">书内 p193–270 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c4-01" data-level="2" data-search="若 A∈Mₘ,ₛ(K)、B∈Mₛ,ₙ(K)，则 AB∈Mₘ,ₙ(K)，且 (AB)ᵢⱼ=Σₖ{{1}}；矩阵乘法一般{{2}}交换。 乘法 樊书 §4.1，p193–204">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">乘法</span><span class="priority p2">B档·常用</span><span class="source">樊书 §4.1，p193–204</span></div>
+  <div class="question">若 A∈Mₘ,ₛ(K)、B∈Mₛ,ₙ(K)，则 AB∈Mₘ,ₙ(K)，且 (AB)ᵢⱼ=Σₖ<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；矩阵乘法一般<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>交换。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;aᵢₖbₖⱼ&quot;,&quot;不&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-02" data-level="2" data-search="由 AB=AC 能推出 B=C 的充分条件是 A{{1}}；一般不能由 A≠O 推出消去律。 消去 樊书 §4.1，p193–204">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">消去</span><span class="priority p2">B档·常用</span><span class="source">樊书 §4.1，p193–204</span></div>
+  <div class="question">由 AB=AC 能推出 B=C 的充分条件是 A<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；一般不能由 A≠O 推出消去律。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;可逆&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-03" data-level="2" data-search="矩阵转置满足 (AB)ᵀ={{1}}；迹满足 tr(AB)={{2}}。 转置与迹 樊书 §4.1，p193–204">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">转置与迹</span><span class="priority p2">B档·常用</span><span class="source">樊书 §4.1，p193–204</span></div>
+  <div class="question">矩阵转置满足 (AB)ᵀ=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；迹满足 tr(AB)=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;BᵀAᵀ&quot;,&quot;tr(BA)&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-04" data-level="3" data-search="伴随矩阵的核心恒等式是 AA*=A*A={{1}}；当 det A≠0 时，A⁻¹={{2}}。 伴随 樊书 §4.2，p205–213">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">伴随</span><span class="priority p3">A档·必回</span><span class="source">樊书 §4.2，p205–213</span></div>
+  <div class="question">伴随矩阵的核心恒等式是 AA*=A*A=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；当 det A≠0 时，A⁻¹=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;det(A)E&quot;,&quot;(1/det A)A*&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-05" data-level="3" data-search="n 阶矩阵可逆的常用等价条件包括：det A≠0、rank A={{1}}、Ax=0 只有{{2}}解、A 是初等矩阵的乘积。 可逆 樊书 §4.2，p205–213">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">可逆</span><span class="priority p3">A档·必回</span><span class="source">樊书 §4.2，p205–213</span></div>
+  <div class="question">n 阶矩阵可逆的常用等价条件包括：det A≠0、rank A=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>、Ax=0 只有<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>解、A 是初等矩阵的乘积。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;n&quot;,&quot;零&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-06" data-level="2" data-search="矩阵的初等行（列）变换分别等价于左乘（右乘）相应的{{1}}；矩阵等价的本质是存在可逆 P、Q 使 B={{2}}。 初等变换 樊书 §4.3，p214–220">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">初等变换</span><span class="priority p2">B档·常用</span><span class="source">樊书 §4.3，p214–220</span></div>
+  <div class="question">矩阵的初等行（列）变换分别等价于左乘（右乘）相应的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；矩阵等价的本质是存在可逆 P、Q 使 B=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;初等矩阵&quot;,&quot;PAQ&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-07" data-level="3" data-search="矩阵乘积秩满足 rank(AB)≤min({{1}}，{{2}})；若 A、B 可逆，则 rank(AB)=rank A=rank B。 秩不等式 樊书 §4.4，p221–235">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">秩不等式</span><span class="priority p3">A档·必回</span><span class="source">樊书 §4.4，p221–235</span></div>
+  <div class="question">矩阵乘积秩满足 rank(AB)≤min(<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>)；若 A、B 可逆，则 rank(AB)=rank A=rank B。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;rank A&quot;,&quot;rank B&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-08" data-level="3" data-search="任意秩为 r 的 m×n 矩阵都与标准形 diag(Iᵣ,0){{1}}；两个同型矩阵等价的充要条件是它们的{{2}}相同。 等价标准形 樊书 §4.5，p236–244">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">等价标准形</span><span class="priority p3">A档·必回</span><span class="source">樊书 §4.5，p236–244</span></div>
+  <div class="question">任意秩为 r 的 m×n 矩阵都与标准形 diag(Iᵣ,0)<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；两个同型矩阵等价的充要条件是它们的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>相同。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;等价&quot;,&quot;秩&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-09" data-level="3" data-search="若 A 可逆，则分块矩阵的 Schur 补公式为 det[[A,B],[C,D]]={{1}}，其中补为{{2}}。 分块矩阵 樊书 §4.6，p245–264">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">分块矩阵</span><span class="priority p3">A档·必回</span><span class="source">樊书 §4.6，p245–264</span></div>
+  <div class="question">若 A 可逆，则分块矩阵的 Schur 补公式为 det[[A,B],[C,D]]=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，其中补为<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;det A·det(D−CA⁻¹B)&quot;,&quot;D−CA⁻¹B&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c4-10" data-level="3" data-search="矩阵题先区分三种关系：等价使用 P、Q 左右乘；相似使用 P⁻¹AP；合同使用{{1}}。三者不能混用。 结构判断 樊书 §4.4–§4.6，p221–264">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">结构判断</span><span class="priority p3">A档·必回</span><span class="source">樊书 §4.4–§4.6，p221–264</span></div>
+  <div class="question">矩阵题先区分三种关系：等价使用 P、Q 左右乘；相似使用 P⁻¹AP；合同使用<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。三者不能混用。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;CᵀAC（或 PᵀAP）&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c5" id="c5">
+  <div class="chapter-heading"><div><span class="h2-no">05</span><h2>线性空间</h2><p class="chapter-meta">书内 p272–326 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c5-01" data-level="2" data-search="非空子集 W 是线性空间 V 的子空间，当且仅当对任意 α、β∈W 和 k∈K，有 α+kβ{{1}}W；等价地，W 对任意{{2}}封闭。 子空间 樊书 §5.1，p272–288">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">子空间</span><span class="priority p2">B档·常用</span><span class="source">樊书 §5.1，p272–288</span></div>
+  <div class="question">非空子集 W 是线性空间 V 的子空间，当且仅当对任意 α、β∈W 和 k∈K，有 α+kβ<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>W；等价地，W 对任意<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>封闭。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;∈&quot;,&quot;线性组合&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-02" data-level="2" data-search="有限维空间中，任一线性无关组都可以扩充为一个{{1}}；任一生成组都可以删去多余向量成为一个{{2}}。 基与维数 樊书 §5.1，p272–288">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">基与维数</span><span class="priority p2">B档·常用</span><span class="source">樊书 §5.1，p272–288</span></div>
+  <div class="question">有限维空间中，任一线性无关组都可以扩充为一个<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；任一生成组都可以删去多余向量成为一个<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;基&quot;,&quot;基&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-03" data-level="3" data-search="子空间 U、W 的和 U+W 是所有 α+β（α∈U、β∈W）组成的集合；维数公式为 dim(U+W)={{1}}。 和与交 樊书 §5.2，p289–298">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">和与交</span><span class="priority p3">A档·必回</span><span class="source">樊书 §5.2，p289–298</span></div>
+  <div class="question">子空间 U、W 的和 U+W 是所有 α+β（α∈U、β∈W）组成的集合；维数公式为 dim(U+W)=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;dim U+dim W−dim(U∩W)&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-04" data-level="3" data-search="V=U⊕W 的充要条件之一是 V=U+W 且 U∩W={{1}}；等价地，V 中每个向量关于 U、W 的分解都是{{2}}。 直和 樊书 §5.3，p299–305">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">直和</span><span class="priority p3">A档·必回</span><span class="source">樊书 §5.3，p299–305</span></div>
+  <div class="question">V=U⊕W 的充要条件之一是 V=U+W 且 U∩W=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；等价地，V 中每个向量关于 U、W 的分解都是<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;{0}&quot;,&quot;唯一&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-05" data-level="3" data-search="若 V=U₁⊕⋯⊕Uₛ，则 dim V={{1}}；多个子空间的直和不能只检查两两交为零，还要检查{{2}}。 维数 樊书 §5.3，p299–305">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">维数</span><span class="priority p3">A档·必回</span><span class="source">樊书 §5.3，p299–305</span></div>
+  <div class="question">若 V=U₁⊕⋯⊕Uₛ，则 dim V=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；多个子空间的直和不能只检查两两交为零，还要检查<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;Σ dim Uᵢ&quot;,&quot;整体表示的唯一性（或维数和）&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-06" data-level="2" data-search="同一向量的坐标依赖于所选基；若过渡矩阵的列是旧基向量在新基下的坐标，则坐标变换必须从这个{{1}}出发推导，不能凭记忆倒写。 坐标 樊书 §5.1、§5.3，p272–305">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">坐标</span><span class="priority p2">B档·常用</span><span class="source">樊书 §5.1、§5.3，p272–305</span></div>
+  <div class="question">同一向量的坐标依赖于所选基；若过渡矩阵的列是旧基向量在新基下的坐标，则坐标变换必须从这个<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>出发推导，不能凭记忆倒写。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;定义&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-07" data-level="2" data-search="有限维线性空间 V、W 同构的充要条件是 dim V={{1}}；线性映射 T 是同构，当且仅当 T 是{{2}}且满射。 同构 樊书 §5.4，p306–311">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">同构</span><span class="priority p2">B档·常用</span><span class="source">樊书 §5.4，p306–311</span></div>
+  <div class="question">有限维线性空间 V、W 同构的充要条件是 dim V=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；线性映射 T 是同构，当且仅当 T 是<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>且满射。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;dim W&quot;,&quot;单射&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-08" data-level="3" data-search="有限维空间 V 的对偶空间 V* 的维数等于{{1}}；给定 V 的一组基，可构造唯一的{{2}}。 对偶 樊书 §5.4，p306–311">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">对偶</span><span class="priority p3">A档·必回</span><span class="source">樊书 §5.4，p306–311</span></div>
+  <div class="question">有限维空间 V 的对偶空间 V* 的维数等于<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；给定 V 的一组基，可构造唯一的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;dim V&quot;,&quot;对偶基&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-09" data-level="3" data-search="对任一子空间 U，都存在补空间 W 使 V=U⊕W；若 dim V=n、dim U=r，则可取 dim W={{1}}。 补空间 樊书 §5.3、§5.5，p299–322">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">补空间</span><span class="priority p3">A档·必回</span><span class="source">樊书 §5.3、§5.5，p299–322</span></div>
+  <div class="question">对任一子空间 U，都存在补空间 W 使 V=U⊕W；若 dim V=n、dim U=r，则可取 dim W=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;n−r&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c5-10" data-level="2" data-search="在通常的无限数域上，有限维线性空间不能被有限个{{1}}覆盖；这是构造避开多个条件向量的常用工具。 非完全覆盖 樊书 §5.5，p312–322">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">非完全覆盖</span><span class="priority p2">B档·常用</span><span class="source">樊书 §5.5，p312–322</span></div>
+  <div class="question">在通常的无限数域上，有限维线性空间不能被有限个<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>覆盖；这是构造避开多个条件向量的常用工具。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;真子空间&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c6" id="c6">
+  <div class="chapter-heading"><div><span class="h2-no">06</span><h2>线性变换</h2><p class="chapter-meta">书内 p328–416 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c6-01" data-level="2" data-search="线性变换 T 在基 ε 下的矩阵 A 的第 j 列，是 T(εⱼ) 在基 ε 下的{{1}}；换基后矩阵通过相似变换改变。 矩阵表示 樊书 §6.1，p328–339">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">矩阵表示</span><span class="priority p2">B档·常用</span><span class="source">樊书 §6.1，p328–339</span></div>
+  <div class="question">线性变换 T 在基 ε 下的矩阵 A 的第 j 列，是 T(εⱼ) 在基 ε 下的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；换基后矩阵通过相似变换改变。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;坐标&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-02" data-level="3" data-search="线性变换 T 的核 ker T={α|Tα=0}，像 Im T={Tα|α∈V}；秩—零度定理为 dim V={{1}}。 核像 樊书 §6.2，p340–354">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">核像</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.2，p340–354</span></div>
+  <div class="question">线性变换 T 的核 ker T={α|Tα=0}，像 Im T={Tα|α∈V}；秩—零度定理为 dim V=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;dim ker T+dim Im T&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-03" data-level="3" data-search="T 是单射的充要条件是 ker T={{1}}；T 是满射的充要条件是 Im T={{2}}；有限维同维时二者等价。 核像 樊书 §6.2，p340–354">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">核像</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.2，p340–354</span></div>
+  <div class="question">T 是单射的充要条件是 ker T=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；T 是满射的充要条件是 Im T=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>；有限维同维时二者等价。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;{0}&quot;,&quot;W（陪域）&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-04" data-level="3" data-search="λ 是 T 的特征值，当且仅当存在非零 α 使 Tα=λα；矩阵 A 的特征值满足 det({{1}})={{2}}。 特征值 樊书 §6.3，p355–371">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">特征值</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.3，p355–371</span></div>
+  <div class="question">λ 是 T 的特征值，当且仅当存在非零 α 使 Tα=λα；矩阵 A 的特征值满足 det(<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>)=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;λE−A&quot;,&quot;0&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-05" data-level="3" data-search="属于互不相同特征值的特征向量组必{{1}}；因此不同特征值对应的特征子空间的和是{{2}}。 特征向量 樊书 §6.3，p355–371">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">特征向量</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.3，p355–371</span></div>
+  <div class="question">属于互不相同特征值的特征向量组必<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；因此不同特征值对应的特征子空间的和是<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;线性无关&quot;,&quot;直和&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-06" data-level="3" data-search="T 可对角化的一个充要条件是 V 等于各特征子空间的{{1}}；另一个常用条件是最小多项式在 K 上分裂且没有{{2}}。 可对角化 樊书 §6.4，p372–384">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">可对角化</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.4，p372–384</span></div>
+  <div class="question">T 可对角化的一个充要条件是 V 等于各特征子空间的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；另一个常用条件是最小多项式在 K 上分裂且没有<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;直和&quot;,&quot;重因式&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-07" data-level="3" data-search="子空间 W 关于 T 不变，指对任意 α∈W 都有 T(α){{1}}W；若 V=U⊕W 且 U、W 均不变，则 T 在相应基下为{{2}}矩阵。 不变子空间 樊书 §6.5，p385–396">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">不变子空间</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.5，p385–396</span></div>
+  <div class="question">子空间 W 关于 T 不变，指对任意 α∈W 都有 T(α)<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>W；若 V=U⊕W 且 U、W 均不变，则 T 在相应基下为<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>矩阵。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;∈&quot;,&quot;分块对角&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-08" data-level="3" data-search="若 T²=T，则 V=Im T⊕ker T；T 是投影，且 T 在此分解下的矩阵为 diag({{1}}，{{2}})。 幂等变换 樊书 §6.5、§6.6，p385–409">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">幂等变换</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.5、§6.6，p385–409</span></div>
+  <div class="question">若 T²=T，则 V=Im T⊕ker T；T 是投影，且 T 在此分解下的矩阵为 diag(<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>)。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;I&quot;,&quot;0&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-09" data-level="3" data-search="若 S、T 可交换，常见证明入口是寻找 T 的核、像或特征子空间，并证明它们关于{{1}}不变；幂等变换尤其使用 Im T 与{{2}}。 交换 樊书 §6.6，p397–409">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">交换</span><span class="priority p3">A档·必回</span><span class="source">樊书 §6.6，p397–409</span></div>
+  <div class="question">若 S、T 可交换，常见证明入口是寻找 T 的核、像或特征子空间，并证明它们关于<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>不变；幂等变换尤其使用 Im T 与<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;S&quot;,&quot;ker T&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c6-10" data-level="2" data-search="线性变换题不要只看矩阵算式，要在“核—像—不变子空间—特征结构”之间来回翻译；矩阵的相似分类最终服务于{{1}}。 跨章 樊书 §6.1–§6.5，p328–396">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">跨章</span><span class="priority p2">B档·常用</span><span class="source">樊书 §6.1–§6.5，p328–396</span></div>
+  <div class="question">线性变换题不要只看矩阵算式，要在“核—像—不变子空间—特征结构”之间来回翻译；矩阵的相似分类最终服务于<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;线性变换的结构&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c7" id="c7">
+  <div class="chapter-heading"><div><span class="h2-no">07</span><h2>Jordan 标准形</h2><p class="chapter-meta">书内 p418–498 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c7-01" data-level="3" data-search="λ-矩阵的 Smith 标准形中，不变因子满足 d₁(λ)|d₂(λ)|⋯|dᵣ(λ)；最高次不变因子给出矩阵的{{1}}。 不变因子 樊书 §7.1，p418–425">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">不变因子</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.1，p418–425</span></div>
+  <div class="question">λ-矩阵的 Smith 标准形中，不变因子满足 d₁(λ)|d₂(λ)|⋯|dᵣ(λ)；最高次不变因子给出矩阵的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;最小多项式&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-02" data-level="3" data-search="初等因子由不可约多项式的幂构成；在复数域上，因子 (λ−λ₀)^k 对应一个大小为{{1}}、特征值为{{2}}的 Jordan 块。 初等因子 樊书 §7.1，p418–425">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">初等因子</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.1，p418–425</span></div>
+  <div class="question">初等因子由不可约多项式的幂构成；在复数域上，因子 (λ−λ₀)^k 对应一个大小为<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>、特征值为<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>的 Jordan 块。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;k&quot;,&quot;λ₀&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-03" data-level="3" data-search="最小多项式 m_A(λ) 是使 m_A(A)=0 的首一多项式中次数{{1}}者；它一定整除特征多项式 χ_A(λ)。 最小多项式 樊书 §7.2，p426–435">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">最小多项式</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.2，p426–435</span></div>
+  <div class="question">最小多项式 m_A(λ) 是使 m_A(A)=0 的首一多项式中次数<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>者；它一定整除特征多项式 χ_A(λ)。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;最低&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-04" data-level="3" data-search="Hamilton–Cayley 定理：矩阵的特征多项式 χ_A(λ) 代入 A 后等于{{1}}；因此 χ_A 是 A 的一个{{2}}多项式。 Hamilton–Cayley 樊书 §7.4，p450–457">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">Hamilton–Cayley</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.4，p450–457</span></div>
+  <div class="question">Hamilton–Cayley 定理：矩阵的特征多项式 χ_A(λ) 代入 A 后等于<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；因此 χ_A 是 A 的一个<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>多项式。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;0&quot;,&quot;零化&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-05" data-level="3" data-search="A 可对角化，当且仅当每个特征值的 Jordan 块全部为{{1}}阶；等价地，最小多项式没有{{2}}。 Jordan 樊书 §7.3、§7.5，p436–469">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">Jordan</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.3、§7.5，p436–469</span></div>
+  <div class="question">A 可对角化，当且仅当每个特征值的 Jordan 块全部为<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>阶；等价地，最小多项式没有<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;1&quot;,&quot;重因式&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-06" data-level="3" data-search="特征值 λ 的代数重数是 χ_A 中 λ 的重数；几何重数是 dim ker(A−λE)，等于该特征值对应 Jordan 块的{{1}}，且不超过{{2}}。 重数 樊书 §7.2、§7.5，p426–469">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">重数</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.2、§7.5，p426–469</span></div>
+  <div class="question">特征值 λ 的代数重数是 χ_A 中 λ 的重数；几何重数是 dim ker(A−λE)，等于该特征值对应 Jordan 块的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，且不超过<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;个数&quot;,&quot;代数重数&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-07" data-level="3" data-search="幂零矩阵 N 满足 N^k=0；其 Jordan 形只有特征值{{1}}的 Jordan 块，且最大 Jordan 块大小等于 N 的{{2}}。 幂零 樊书 §7.5，p458–469">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">幂零</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.5，p458–469</span></div>
+  <div class="question">幂零矩阵 N 满足 N^k=0；其 Jordan 形只有特征值<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>的 Jordan 块，且最大 Jordan 块大小等于 N 的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;0&quot;,&quot;幂零指数&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-08" data-level="3" data-search="在复数域上，两个矩阵相似的充要条件是它们具有相同的{{1}}；不能只凭特征多项式和最小多项式就无条件判定相似。 相似判定 樊书 §7.1–§7.5，p418–469">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">相似判定</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.1–§7.5，p418–469</span></div>
+  <div class="question">在复数域上，两个矩阵相似的充要条件是它们具有相同的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；不能只凭特征多项式和最小多项式就无条件判定相似。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;初等因子（或 Jordan 结构）&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-09" data-level="3" data-search="若 f(A)=0，则最小多项式 m_A 必整除 f；若 (m_A,f)=1，则 f(A){{1}}，且其逆可表示为 A 的{{2}}。 多项式作用 樊书 §7.2、§7.4，p426–457">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">多项式作用</span><span class="priority p3">A档·必回</span><span class="source">樊书 §7.2、§7.4，p426–457</span></div>
+  <div class="question">若 f(A)=0，则最小多项式 m_A 必整除 f；若 (m_A,f)=1，则 f(A)<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，且其逆可表示为 A 的<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;可逆&quot;,&quot;多项式&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c7-10" data-level="2" data-search="给出矩阵多项式关系时，先把它改写成零化多项式，再比较 m_A、χ_A 与各特征值的{{1}}，最后恢复 Jordan 块大小。 高阶入口 樊书 §7.6，p470–492">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">高阶入口</span><span class="priority p2">B档·常用</span><span class="source">樊书 §7.6，p470–492</span></div>
+  <div class="question">给出矩阵多项式关系时，先把它改写成零化多项式，再比较 m_A、χ_A 与各特征值的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，最后恢复 Jordan 块大小。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;代数重数、几何重数&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c8" id="c8">
+  <div class="chapter-heading"><div><span class="h2-no">08</span><h2>二次型与实对称矩阵</h2><p class="chapter-meta">书内 p500–578 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c8-01" data-level="2" data-search="二次型 f(X)=XᵀAX 只取决于 A 的{{1}}部分；因为 XᵀKX=0 对任意反对称矩阵 K 成立。 双线性函数 樊书 §8.1，p500–510">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">双线性函数</span><span class="priority p2">B档·常用</span><span class="source">樊书 §8.1，p500–510</span></div>
+  <div class="question">二次型 f(X)=XᵀAX 只取决于 A 的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>部分；因为 XᵀKX=0 对任意反对称矩阵 K 成立。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;对称&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-02" data-level="3" data-search="作非退化线性替换 X=CY 后，二次型矩阵变为 B={{1}}；这种关系叫{{2}}，不要和相似变换混淆。 合同 樊书 §8.2，p511–524">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">合同</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.2，p511–524</span></div>
+  <div class="question">作非退化线性替换 X=CY 后，二次型矩阵变为 B=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；这种关系叫<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>，不要和相似变换混淆。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;CᵀAC&quot;,&quot;合同&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-03" data-level="3" data-search="实二次型的规范形由正、负、零三类平方项的个数决定，分别称为正惯性指数、负惯性指数和{{1}}；三者之和等于变量个数。 标准形 樊书 §8.2，p511–524">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">标准形</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.2，p511–524</span></div>
+  <div class="question">实二次型的规范形由正、负、零三类平方项的个数决定，分别称为正惯性指数、负惯性指数和<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；三者之和等于变量个数。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;零惯性指数&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-04" data-level="3" data-search="Sylvester 惯性定理说明，二次型规范形中正、负、零平方项的个数在任意非退化替换下都{{1}}；具体标准形中的非零系数本身不具有{{2}}。 惯性 樊书 §8.2，p511–524">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">惯性</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.2，p511–524</span></div>
+  <div class="question">Sylvester 惯性定理说明，二次型规范形中正、负、零平方项的个数在任意非退化替换下都<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；具体标准形中的非零系数本身不具有<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;不变&quot;,&quot;唯一性&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-05" data-level="3" data-search="实对称矩阵 A 正定的等价条件包括：xᵀAx&gt;0（x≠0）、A 的全部特征值{{1}}、全部顺序主子式{{2}}。 正定 樊书 §8.3，p525–545">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">正定</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.3，p525–545</span></div>
+  <div class="question">实对称矩阵 A 正定的等价条件包括：xᵀAx&gt;0（x≠0）、A 的全部特征值<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>、全部顺序主子式<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;为正&quot;,&quot;为正&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-06" data-level="3" data-search="半正定不能只由“顺序主子式都非负”判定；稳妥判据是实对称矩阵的{{1}}非负，或{{2}}主子式全部非负。 半正定 樊书 §8.3，p525–545">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">半正定</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.3，p525–545</span></div>
+  <div class="question">半正定不能只由“顺序主子式都非负”判定；稳妥判据是实对称矩阵的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>非负，或<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>主子式全部非负。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;全部特征值&quot;,&quot;全部&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-07" data-level="3" data-search="分块对称矩阵 [[A,B],[Bᵀ,D]] 在 A 正定时正定，当且仅当 Schur 补 D−BᵀA⁻¹B{{1}}；使用该公式前必须先写明 A{{2}}。 Schur 补 樊书 §8.3、§8.5，p525–572">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">Schur 补</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.3、§8.5，p525–572</span></div>
+  <div class="question">分块对称矩阵 [[A,B],[Bᵀ,D]] 在 A 正定时正定，当且仅当 Schur 补 D−BᵀA⁻¹B<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；使用该公式前必须先写明 A<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;正定&quot;,&quot;可逆&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-08" data-level="3" data-search="实对称矩阵的特征值全为{{1}}；属于不同特征值的特征向量{{2}}；因此它可以被正交矩阵正交对角化。 实对称矩阵 樊书 §8.4，p546–556">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">实对称矩阵</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.4，p546–556</span></div>
+  <div class="question">实对称矩阵的特征值全为<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；属于不同特征值的特征向量<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>；因此它可以被正交矩阵正交对角化。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;实数&quot;,&quot;正交&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-09" data-level="3" data-search="题目出现“正定/半正定/不定”时，先确认矩阵是否{{1}}；不对称矩阵不能直接套用实对称矩阵的特征值与主子式判据。 判别边界 樊书 §8.3–§8.5，p525–572">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">判别边界</span><span class="priority p3">A档·必回</span><span class="source">樊书 §8.3–§8.5，p525–572</span></div>
+  <div class="question">题目出现“正定/半正定/不定”时，先确认矩阵是否<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；不对称矩阵不能直接套用实对称矩阵的特征值与主子式判据。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;实对称&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c8-10" data-level="2" data-search="二次型高阶题的主线是：对称矩阵表示 → 合同变换 → 惯性分类 → 正定性；不要把“配方算出一个对角矩阵”误当作{{1}}。 跨章 樊书 §8.1–§8.5，p500–572">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">跨章</span><span class="priority p2">B档·常用</span><span class="source">樊书 §8.1–§8.5，p500–572</span></div>
+  <div class="question">二次型高阶题的主线是：对称矩阵表示 → 合同变换 → 惯性分类 → 正定性；不要把“配方算出一个对角矩阵”误当作<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;完成了全部理论判断&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c9" id="c9">
+  <div class="chapter-heading"><div><span class="h2-no">09</span><h2>欧氏空间</h2><p class="chapter-meta">书内 p580–661 · 10 张填空卡</p></div><div class="chapter-note">本章重点：A档优先，先回收结构题入口与条件</div></div>
+  <div class="cards"><article class="cloze-card" data-card-id="c9-01" data-level="2" data-search="实线性空间上的内积满足对称性、关于每个变量的{{1}}性，以及正定性 (α,α)≥0 且等号当且仅当 α={{2}}。 内积 樊书 §9.1，p580–594">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">内积</span><span class="priority p2">B档·常用</span><span class="source">樊书 §9.1，p580–594</span></div>
+  <div class="question">实线性空间上的内积满足对称性、关于每个变量的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>性，以及正定性 (α,α)≥0 且等号当且仅当 α=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;线性&quot;,&quot;0&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-02" data-level="3" data-search="Cauchy–Schwarz 不等式为 |(α,β)|≤{{1}}；等号成立的充要条件是 α、β{{2}}。 Cauchy–Schwarz 樊书 §9.1，p580–594">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">Cauchy–Schwarz</span><span class="priority p3">A档·必回</span><span class="source">樊书 §9.1，p580–594</span></div>
+  <div class="question">Cauchy–Schwarz 不等式为 |(α,β)|≤<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；等号成立的充要条件是 α、β<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;|α|·|β|&quot;,&quot;线性相关&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-03" data-level="2" data-search="向量 α、β 正交的定义是 (α,β)={{1}}；非零正交向量组必线性{{2}}。 正交 樊书 §9.1，p580–594">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">正交</span><span class="priority p2">B档·常用</span><span class="source">樊书 §9.1，p580–594</span></div>
+  <div class="question">向量 α、β 正交的定义是 (α,β)=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；非零正交向量组必线性<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;0&quot;,&quot;无关&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-04" data-level="3" data-search="Schmidt 正交化每一步都从当前向量中减去它在前面已得正交向量上的{{1}}，再单位化得到标准正交组。 Gram–Schmidt 樊书 §9.1，p580–594">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">Gram–Schmidt</span><span class="priority p3">A档·必回</span><span class="source">樊书 §9.1，p580–594</span></div>
+  <div class="question">Schmidt 正交化每一步都从当前向量中减去它在前面已得正交向量上的<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>，再单位化得到标准正交组。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;正交投影&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-05" data-level="3" data-search="给定基下 (α,β)=XᵀGY 的度量矩阵 G 必须{{1}}且{{2}}；换基后 G′=CᵀGC。 度量矩阵 樊书 §9.1、§9.4，p580–638">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">度量矩阵</span><span class="priority p3">A档·必回</span><span class="source">樊书 §9.1、§9.4，p580–638</span></div>
+  <div class="question">给定基下 (α,β)=XᵀGY 的度量矩阵 G 必须<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>且<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>；换基后 G′=CᵀGC。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;对称&quot;,&quot;正定&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-06" data-level="3" data-search="有限维欧氏空间中，V=W⊕W^⊥，且 dim W+dim W^⊥={{1}}；W 与 W^⊥ 的交只有{{2}}。 正交补 樊书 §9.1、§9.4，p580–638">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">正交补</span><span class="priority p3">A档·必回</span><span class="source">樊书 §9.1、§9.4，p580–638</span></div>
+  <div class="question">有限维欧氏空间中，V=W⊕W^⊥，且 dim W+dim W^⊥=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>；W 与 W^⊥ 的交只有<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;dim V&quot;,&quot;0&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-07" data-level="3" data-search="向量组 α₁,…,αₛ 的 Gram 矩阵为 G=((αᵢ,αⱼ))；该组线性无关的充要条件是 Gram 矩阵{{1}}。 Gram 矩阵 樊书 §9.4，p628–634">
+  <div class="card-top"><span class="card-no">07</span><span class="card-tag">Gram 矩阵</span><span class="priority p3">A档·必回</span><span class="source">樊书 §9.4，p628–634</span></div>
+  <div class="question">向量组 α₁,…,αₛ 的 Gram 矩阵为 G=((αᵢ,αⱼ))；该组线性无关的充要条件是 Gram 矩阵<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;可逆（或正定）&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-08" data-level="3" data-search="正交变换的等价刻画包括保持内积、保持长度、保持距离、保持正交性；在标准基下其矩阵 Q 满足 QᵀQ={{1}}。 正交变换 樊书 §9.2，p595–615">
+  <div class="card-top"><span class="card-no">08</span><span class="card-tag">正交变换</span><span class="priority p3">A档·必回</span><span class="source">樊书 §9.2，p595–615</span></div>
+  <div class="question">正交变换的等价刻画包括保持内积、保持长度、保持距离、保持正交性；在标准基下其矩阵 Q 满足 QᵀQ=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;E&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-09" data-level="3" data-search="欧氏空间中的对称变换满足 (Tα,β)={{1}}(α,Tβ)；不同特征值的特征向量{{2}}，并可取标准正交基把矩阵化为对角形。 对称变换 樊书 §9.1、§9.5，p580–655">
+  <div class="card-top"><span class="card-no">09</span><span class="card-tag">对称变换</span><span class="priority p3">A档·必回</span><span class="source">樊书 §9.1、§9.5，p580–655</span></div>
+  <div class="question">欧氏空间中的对称变换满足 (Tα,β)=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>(α,Tβ)；不同特征值的特征向量<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>，并可取标准正交基把矩阵化为对角形。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;(α,Tβ)&quot;,&quot;正交&quot;]"></div>
+</article>
+<article class="cloze-card" data-card-id="c9-10" data-level="2" data-search="正规矩阵的核心关系是 AAᵀ={{1}}（实情形）或 AA*={{2}}（复情形）；相关谱结构要和正交/酉变换一起判断。 正规矩阵 樊书 §9.5，p635–655">
+  <div class="card-top"><span class="card-no">10</span><span class="card-tag">正规矩阵</span><span class="priority p2">B档·常用</span><span class="source">樊书 §9.5，p635–655</span></div>
+  <div class="question">正规矩阵的核心关系是 AAᵀ=<span class="blank-wrap"><input class="cloze-input" data-index="1" aria-label="第1空" autocomplete="off"><span class="answer" data-index="1"></span></span>（实情形）或 AA*=<span class="blank-wrap"><input class="cloze-input" data-index="2" aria-label="第2空" autocomplete="off"><span class="answer" data-index="2"></span></span>（复情形）；相关谱结构要和正交/酉变换一起判断。</div>
+  <div class="card-actions">
+    <button class="small-btn check-card" type="button">核对本卡</button>
+    <button class="small-btn reveal-card" type="button">显示答案</button>
+    <button class="small-btn clear-card" type="button">清空</button>
+    <label class="review-mark">我判定
+      <select class="card-status" aria-label="本卡状态">
+        <option value="unfinished">这次没做对/没做完</option>
+        <option value="done-review">这次做对了，等几天再做</option>
+        <option value="recovered">隔几天再做，也做对了</option>
+      </select>
+    </label>
+    <span class="result" aria-live="polite"></span>
+  </div>
+  <div class="answer-line" data-answers="[&quot;AᵀA&quot;,&quot;A*A&quot;]"></div>
+</article></div>
+</section>
+<section class="chapter-panel" data-chapter="c10" id="c10">
+  <div class="chapter-heading"><div><span class="h2-no">10</span><h2>竞赛试题集萃（不纳入801主线）</h2><p class="chapter-meta">书内 p662–677 · 0 张填空卡</p></div><div class="chapter-note">本章重点：基础定义与接口，按需回收</div></div>
+  <div class="cards"><div class="disabled-box"><b>本页不展开。</b>第10章是竞赛试题集萃，不纳入 801 主线；需要时回原书题面，不在速查页挤占主线入口。</div></div>
+</section></div>
+</section>
+<section id="rules">
+  <h2><span class="h2-no">01</span>使用口径</h2>
+  <div class="sourcebox"><b>怎么用</b>：你先自己作答，再看答案核对。机器匹配只显示文字形式是否相近，不替你判断数学上是否正确。<br>① <b>这次没做对/没做完</b>：还没通过，之后继续做。<br>② <b>这次做对了，等几天再做</b>：你自己确认这次答案算对了，但还没有经过间隔复查。这里原来叫“待回收”，意思不是把答案收回来，而是把这张卡留到几天后再抽查。<br>③ <b>隔几天再做，也做对了</b>：过了几天，不看答案又答对；这才说明它经受了一次间隔复查。<br>例如“deg r &lt; deg g”和“r 的次数小于 g 的次数”是等价表述，你可以自行判定为通过，再选择②。</div>
+</section>
+<section id="source">
+  <h2><span class="h2-no">02</span>来源与边界</h2>
+  <p><b>来源书</b>：樊启斌《高等代数典型问题与方法》；原始扫描版位于 <code>考研/01_原始资料/03_高等代数/02 其他补充教材/高等代数典型问题与方法_(樊启斌).pdf</code>，本地 OCR 位于 <code>考研/03_高等代数/03_樊启斌/01_OCR/</code>，分块覆盖 1–677 页。</p>
+  <p><b>整理范围</b>：以樊书各节“基本理论与要点提示”为主，结合 801 的结构题收益压缩为填空句；第10章竞赛试题不纳入主线。页面不是樊书逐字转录，也不替代原书证明、例题和题面。</p>
+  <p><b>OCR边界</b>：OCR 尚未逐页人工校对；遇到公式、条件、符号或页码争议，回原 PDF 图像核对。A/B/C 是投入排序，不是考试官方权重，也不是学习掌握结论。</p>
+</section>
+</div>
+</main>
+</div>
+<a class="site-home" href="../../00_AI/00_页面总入口.html">← 回总入口</a>
+<script src="../01_高代-考纲课本/_html_assets/katex/katex.min.js"></script>
+<script src="../01_高代-考纲课本/_html_assets/katex/auto-render.min.js"></script>
+<script src="../01_高代-考纲课本/_html_assets/guide.js"></script>
+<script id="fan-data" type="application/json">{"title":"樊书高等代数知识点填空","book":"樊启斌《高等代数典型问题与方法》","source_pdf":"考研/01_原始资料/03_高等代数/02 其他补充教材/高等代数典型问题与方法_(樊启斌).pdf","scope":"按樊书第1—9章的“基本理论与要点提示”整理；第10章竞赛题不纳入801主线。重点等级是速查投入排序，不是掌握证据。","chapters":[{"id":"c1","no":"01","title":"多项式","fan_pages":"书内 p2–65","level":2,"cards":[{"id":"c1-01","level":3,"tag":"整除","source":"樊书 §1.1，p2–6","q":"设 f(x)、g(x)∈K[x] 且 g(x)≠0，则存在唯一的 q(x)、r(x) 使 f(x)={{1}}，并且 r=0 或 {{2}}。","a":["q(x)g(x)+r(x)","deg r < deg g"]},{"id":"c1-02","level":2,"tag":"整除","source":"樊书 §1.1，p6","q":"在 K[x] 中，f|g 且 g|f 的充要条件是存在 {{1}} 使 {{2}}。","a":["c∈K 且 c≠0","f(x)=c g(x)"]},{"id":"c1-03","level":2,"tag":"整除","source":"樊书 §1.1，p6–7","q":"若 g|fᵢ（i=1,…,s），则对任意 uᵢ(x)∈K[x]，有 g|{{1}}；这说明整除性对多项式的{{2}}保持。","a":["Σuᵢ(x)fᵢ(x)","线性组合"]},{"id":"c1-04","level":2,"tag":"互素","source":"樊书 §1.2，p7–16","q":"f、g 互素的 Bézout 判据是：存在 u、v∈K[x] 使 {{1}}；等价地，它们的最大公因式是 {{2}}。","a":["u f+v g=1","1（或任意非零常数的首一化）"]},{"id":"c1-05","level":2,"tag":"最大公因式","source":"樊书 §1.2，p7–16","q":"若 d=(f,g)，则 d 是 f、g 的{{1}}，且 f、g 的任意公共因式都{{2}}。","a":["首一最大公因式","整除 d"]},{"id":"c1-06","level":3,"tag":"重根","source":"樊书 §1.3，p17–25","q":"在特征为0的数域上，不可约多项式 p 是 f 的重因式，当且仅当 p|{{1}}；α 是 f 的 k 重根，当且仅当 (x−α)^k|f 且 (x−α)^(k+1){{2}}f。","a":["(f,f′)","不整除"]},{"id":"c1-07","level":2,"tag":"系数域","source":"樊书 §1.1、§1.3，p6、p17","q":"若 K⊂K̄ 且 f、g∈K[x]，则 g|f 在 K[x] 中成立，当且仅当它在 K̄[x] 中{{1}}；但多项式的{{2}}可能随数域扩张而改变。","a":["成立","不可约性"]},{"id":"c1-08","level":3,"tag":"整系数","source":"樊书 §1.4，p26–38","q":"高斯引理的常用形式：本原多项式的乘积仍是{{1}}；一个本原多项式在 Z[x] 中不可约，当且仅当它在 Q[x] 中{{2}}。","a":["本原多项式","不可约"]},{"id":"c1-09","level":2,"tag":"不可约","source":"樊书 §1.4，p26–38","q":"艾森斯坦判别法中，若素数 p 整除最高次项以下的全部系数、p² 不整除常数项，且 p{{1}}最高次项系数，则多项式在 Q[x] 中{{2}}。","a":["不整除","不可约"]},{"id":"c1-10","level":2,"tag":"根与重根","source":"樊书 §1.3，p17–25","q":"若 α 是 f 的 k 重根，则 f(α)、f′(α)、…、f^(k−1)(α) 均为{{1}}，而 f^({{2}})(α)≠0。","a":["0","k"]},{"id":"c1-11","level":1,"tag":"多元多项式","source":"樊书 §1.5，p39–50","q":"多元多项式的总次数是各项中指数和的{{1}}；对称多项式常通过基本对称多项式进行{{2}}。","a":["最大值","表示（或化简）"]}]},{"id":"c2","no":"02","title":"行列式","fan_pages":"书内 p66–125","level":3,"cards":[{"id":"c2-01","level":3,"tag":"性质","source":"樊书 §2.1，p66–75","q":"行列式对每一行（列）都是{{1}}函数；交换两行（列）变号；两行（列）相同或成比例时，行列式等于{{2}}。","a":["线性","0"]},{"id":"c2-02","level":2,"tag":"余子式","source":"樊书 §2.1，p66–75","q":"余子式 Mᵢⱼ 是删去第 i 行第 j 列所得行列式；代数余子式 Aᵢⱼ=({{1}})^(i+j)Mᵢⱼ。按第 i 行展开：det A={{2}}。","a":["−1","Σⱼ aᵢⱼAᵢⱼ"]},{"id":"c2-03","level":3,"tag":"余子式","source":"樊书 §2.1，p72–78","q":"异行代数余子式恒等式：当 i≠j 时，Σₖ aᵢₖAⱼₖ={{1}}；证明时可把第 j 行替换成第 i 行，使新行列式出现{{2}}。","a":["0","两行相同"]},{"id":"c2-04","level":3,"tag":"乘法规则","source":"樊书 §2.1，p79–84","q":"行列式乘法规则是 det(AB)={{1}}；若 A 可逆，则 det(A⁻¹)={{2}}。","a":["det A·det B","1/det A"]},{"id":"c2-05","level":3,"tag":"Laplace","source":"樊书 §2.1，p80–84","q":"Laplace 按 k 行（列）展开，本质是把行列式写成所选 k 阶子式与其{{1}}的乘积之和；结构题中应先选含有{{2}}的行或列。","a":["互补代数余子式","大量0"]},{"id":"c2-06","level":3,"tag":"Vandermonde","source":"樊书 §2.2，p84–93","q":"n 阶 Vandermonde 行列式的值为 ∏_{1≤j<i≤n}({{1}})；看到 1、x、x²、… 的行（列）结构时，应优先考虑{{2}}。","a":["xᵢ−xⱼ","Vandermonde 公式"]},{"id":"c2-07","level":3,"tag":"结构行列式","source":"樊书 §2.1、§2.4，p76–124","q":"三对角结构行列式通常先设 Dₙ，再写出 D₁、D₂，最后得到含 Dₙ₋₁ 与 Dₙ₋₂ 的{{1}}；没有初值就不能完成{{2}}。","a":["递推式","递推闭合"]},{"id":"c2-08","level":3,"tag":"结构行列式","source":"樊书 §2.4，p104–124","q":"含参数的行列式若取某些特殊参数使两行（列）相同，可先得到必有{{1}}；再由总次数或最高次项确定前面的{{2}}。","a":["因子","常数"]},{"id":"c2-09","level":3,"tag":"秩一修正","source":"樊书 §2.4，p104–124","q":"对形如 xE+uvᵀ 的矩阵，常用结果 det(xE+uvᵀ)={{1}}；它把 n 阶行列式降为一个{{2}}阶行列式。","a":["x^(n−1)(x+vᵀu)","一"]},{"id":"c2-10","level":2,"tag":"做题入口","source":"樊书 §2.1、§2.4，p66–124","q":"结构型行列式的第一问不是“直接展开”，而是先判断目标：制造 0、{{1}}、递推、因式分解或提取{{2}}。","a":["降阶","最高次项"]}]},{"id":"c3","no":"03","title":"线性方程组","fan_pages":"书内 p127–186","level":3,"cards":[{"id":"c3-01","level":3,"tag":"秩","source":"樊书 §3.1，p127–137","q":"向量组的秩等于其{{1}}的秩，也等于{{2}}中主元的个数。","a":["极大无关组所含向量数","对应矩阵"]},{"id":"c3-02","level":3,"tag":"秩","source":"樊书 §3.1，p127–137","q":"若 A 的列向量作为向量组，则行变换后阶梯形矩阵的主元列下标对应的列，应回到{{1}}中选取；不能直接把变换后矩阵的列当成原向量组的极大无关组。","a":["原矩阵 A"]},{"id":"c3-03","level":2,"tag":"线性相关","source":"樊书 §3.1，p127–137","q":"m 个 n 维向量在 m>{{1}} 时必线性相关；一个向量组线性无关，当且仅当它所含向量个数等于它的{{2}}。","a":["n","秩"]},{"id":"c3-04","level":3,"tag":"Cramer 法则","source":"樊书 §3.2，p138–147","q":"对 n 元方程组 Ax=b，若 det A≠0，则 A 可逆，方程组有唯一解；Cramer 法则中 xᵢ={{1}}/det A，其中 Δᵢ 用 b 替换 A 的第{{2}}列。","a":["Δᵢ","i"]},{"id":"c3-05","level":3,"tag":"齐次组","source":"樊书 §3.3，p148–168","q":"齐次方程组 Ax=0 有非零解的充要条件是 rank A{{1}}未知量个数 n；其解空间维数为{{2}}。","a":["<","n−rank A"]},{"id":"c3-06","level":3,"tag":"基础解系","source":"樊书 §3.3，p148–168","q":"齐次方程组的基础解系必须满足：向量组线性无关，且能表示该方程组的{{1}}；基础解系中向量的个数等于解空间的{{2}}。","a":["全部解","维数"]},{"id":"c3-07","level":3,"tag":"相容性","source":"樊书 §3.4，p169–181","q":"非齐次方程组 Ax=b 有解的充要条件是 rank A={{1}}；有唯一解还需 rank A={{2}}（n 为未知量个数）。","a":["rank(A|b)","n"]},{"id":"c3-08","level":3,"tag":"解的结构","source":"樊书 §3.4，p169–181","q":"非齐次方程组的通解可写为 x={{1}}+η，其中 x₀ 是一个特解，η 遍历齐次方程组 Ax=0 的{{2}}。","a":["x₀","解空间"]},{"id":"c3-09","level":2,"tag":"解集","source":"樊书 §3.4，p169–181","q":"非齐次方程组两个解之差一定是对应齐次方程组的解；因此非齐次解集是齐次解空间的一个{{1}}，而不是通常意义下的{{2}}。","a":["平移（仿射平面）","子空间"]},{"id":"c3-10","level":2,"tag":"结构翻译","source":"樊书 §3.1–§3.4，p127–181","q":"方程组题、矩阵秩题和向量组题可以互相翻译：核心始终是{{1}}、{{2}}与解空间结构。","a":["秩","线性相关性"]}]},{"id":"c4","no":"04","title":"矩阵","fan_pages":"书内 p193–270","level":3,"cards":[{"id":"c4-01","level":2,"tag":"乘法","source":"樊书 §4.1，p193–204","q":"若 A∈Mₘ,ₛ(K)、B∈Mₛ,ₙ(K)，则 AB∈Mₘ,ₙ(K)，且 (AB)ᵢⱼ=Σₖ{{1}}；矩阵乘法一般{{2}}交换。","a":["aᵢₖbₖⱼ","不"]},{"id":"c4-02","level":2,"tag":"消去","source":"樊书 §4.1，p193–204","q":"由 AB=AC 能推出 B=C 的充分条件是 A{{1}}；一般不能由 A≠O 推出消去律。","a":["可逆"]},{"id":"c4-03","level":2,"tag":"转置与迹","source":"樊书 §4.1，p193–204","q":"矩阵转置满足 (AB)ᵀ={{1}}；迹满足 tr(AB)={{2}}。","a":["BᵀAᵀ","tr(BA)"]},{"id":"c4-04","level":3,"tag":"伴随","source":"樊书 §4.2，p205–213","q":"伴随矩阵的核心恒等式是 AA*=A*A={{1}}；当 det A≠0 时，A⁻¹={{2}}。","a":["det(A)E","(1/det A)A*"]},{"id":"c4-05","level":3,"tag":"可逆","source":"樊书 §4.2，p205–213","q":"n 阶矩阵可逆的常用等价条件包括：det A≠0、rank A={{1}}、Ax=0 只有{{2}}解、A 是初等矩阵的乘积。","a":["n","零"]},{"id":"c4-06","level":2,"tag":"初等变换","source":"樊书 §4.3，p214–220","q":"矩阵的初等行（列）变换分别等价于左乘（右乘）相应的{{1}}；矩阵等价的本质是存在可逆 P、Q 使 B={{2}}。","a":["初等矩阵","PAQ"]},{"id":"c4-07","level":3,"tag":"秩不等式","source":"樊书 §4.4，p221–235","q":"矩阵乘积秩满足 rank(AB)≤min({{1}}，{{2}})；若 A、B 可逆，则 rank(AB)=rank A=rank B。","a":["rank A","rank B"]},{"id":"c4-08","level":3,"tag":"等价标准形","source":"樊书 §4.5，p236–244","q":"任意秩为 r 的 m×n 矩阵都与标准形 diag(Iᵣ,0){{1}}；两个同型矩阵等价的充要条件是它们的{{2}}相同。","a":["等价","秩"]},{"id":"c4-09","level":3,"tag":"分块矩阵","source":"樊书 §4.6，p245–264","q":"若 A 可逆，则分块矩阵的 Schur 补公式为 det[[A,B],[C,D]]={{1}}，其中补为{{2}}。","a":["det A·det(D−CA⁻¹B)","D−CA⁻¹B"]},{"id":"c4-10","level":3,"tag":"结构判断","source":"樊书 §4.4–§4.6，p221–264","q":"矩阵题先区分三种关系：等价使用 P、Q 左右乘；相似使用 P⁻¹AP；合同使用{{1}}。三者不能混用。","a":["CᵀAC（或 PᵀAP）"]}]},{"id":"c5","no":"05","title":"线性空间","fan_pages":"书内 p272–326","level":3,"cards":[{"id":"c5-01","level":2,"tag":"子空间","source":"樊书 §5.1，p272–288","q":"非空子集 W 是线性空间 V 的子空间，当且仅当对任意 α、β∈W 和 k∈K，有 α+kβ{{1}}W；等价地，W 对任意{{2}}封闭。","a":["∈","线性组合"]},{"id":"c5-02","level":2,"tag":"基与维数","source":"樊书 §5.1，p272–288","q":"有限维空间中，任一线性无关组都可以扩充为一个{{1}}；任一生成组都可以删去多余向量成为一个{{2}}。","a":["基","基"]},{"id":"c5-03","level":3,"tag":"和与交","source":"樊书 §5.2，p289–298","q":"子空间 U、W 的和 U+W 是所有 α+β（α∈U、β∈W）组成的集合；维数公式为 dim(U+W)={{1}}。","a":["dim U+dim W−dim(U∩W)"]},{"id":"c5-04","level":3,"tag":"直和","source":"樊书 §5.3，p299–305","q":"V=U⊕W 的充要条件之一是 V=U+W 且 U∩W={{1}}；等价地，V 中每个向量关于 U、W 的分解都是{{2}}。","a":["{0}","唯一"]},{"id":"c5-05","level":3,"tag":"维数","source":"樊书 §5.3，p299–305","q":"若 V=U₁⊕⋯⊕Uₛ，则 dim V={{1}}；多个子空间的直和不能只检查两两交为零，还要检查{{2}}。","a":["Σ dim Uᵢ","整体表示的唯一性（或维数和）"]},{"id":"c5-06","level":2,"tag":"坐标","source":"樊书 §5.1、§5.3，p272–305","q":"同一向量的坐标依赖于所选基；若过渡矩阵的列是旧基向量在新基下的坐标，则坐标变换必须从这个{{1}}出发推导，不能凭记忆倒写。","a":["定义"]},{"id":"c5-07","level":2,"tag":"同构","source":"樊书 §5.4，p306–311","q":"有限维线性空间 V、W 同构的充要条件是 dim V={{1}}；线性映射 T 是同构，当且仅当 T 是{{2}}且满射。","a":["dim W","单射"]},{"id":"c5-08","level":3,"tag":"对偶","source":"樊书 §5.4，p306–311","q":"有限维空间 V 的对偶空间 V* 的维数等于{{1}}；给定 V 的一组基，可构造唯一的{{2}}。","a":["dim V","对偶基"]},{"id":"c5-09","level":3,"tag":"补空间","source":"樊书 §5.3、§5.5，p299–322","q":"对任一子空间 U，都存在补空间 W 使 V=U⊕W；若 dim V=n、dim U=r，则可取 dim W={{1}}。","a":["n−r"]},{"id":"c5-10","level":2,"tag":"非完全覆盖","source":"樊书 §5.5，p312–322","q":"在通常的无限数域上，有限维线性空间不能被有限个{{1}}覆盖；这是构造避开多个条件向量的常用工具。","a":["真子空间"]}]},{"id":"c6","no":"06","title":"线性变换","fan_pages":"书内 p328–416","level":3,"cards":[{"id":"c6-01","level":2,"tag":"矩阵表示","source":"樊书 §6.1，p328–339","q":"线性变换 T 在基 ε 下的矩阵 A 的第 j 列，是 T(εⱼ) 在基 ε 下的{{1}}；换基后矩阵通过相似变换改变。","a":["坐标"]},{"id":"c6-02","level":3,"tag":"核像","source":"樊书 §6.2，p340–354","q":"线性变换 T 的核 ker T={α|Tα=0}，像 Im T={Tα|α∈V}；秩—零度定理为 dim V={{1}}。","a":["dim ker T+dim Im T"]},{"id":"c6-03","level":3,"tag":"核像","source":"樊书 §6.2，p340–354","q":"T 是单射的充要条件是 ker T={{1}}；T 是满射的充要条件是 Im T={{2}}；有限维同维时二者等价。","a":["{0}","W（陪域）"]},{"id":"c6-04","level":3,"tag":"特征值","source":"樊书 §6.3，p355–371","q":"λ 是 T 的特征值，当且仅当存在非零 α 使 Tα=λα；矩阵 A 的特征值满足 det({{1}})={{2}}。","a":["λE−A","0"]},{"id":"c6-05","level":3,"tag":"特征向量","source":"樊书 §6.3，p355–371","q":"属于互不相同特征值的特征向量组必{{1}}；因此不同特征值对应的特征子空间的和是{{2}}。","a":["线性无关","直和"]},{"id":"c6-06","level":3,"tag":"可对角化","source":"樊书 §6.4，p372–384","q":"T 可对角化的一个充要条件是 V 等于各特征子空间的{{1}}；另一个常用条件是最小多项式在 K 上分裂且没有{{2}}。","a":["直和","重因式"]},{"id":"c6-07","level":3,"tag":"不变子空间","source":"樊书 §6.5，p385–396","q":"子空间 W 关于 T 不变，指对任意 α∈W 都有 T(α){{1}}W；若 V=U⊕W 且 U、W 均不变，则 T 在相应基下为{{2}}矩阵。","a":["∈","分块对角"]},{"id":"c6-08","level":3,"tag":"幂等变换","source":"樊书 §6.5、§6.6，p385–409","q":"若 T²=T，则 V=Im T⊕ker T；T 是投影，且 T 在此分解下的矩阵为 diag({{1}}，{{2}})。","a":["I","0"]},{"id":"c6-09","level":3,"tag":"交换","source":"樊书 §6.6，p397–409","q":"若 S、T 可交换，常见证明入口是寻找 T 的核、像或特征子空间，并证明它们关于{{1}}不变；幂等变换尤其使用 Im T 与{{2}}。","a":["S","ker T"]},{"id":"c6-10","level":2,"tag":"跨章","source":"樊书 §6.1–§6.5，p328–396","q":"线性变换题不要只看矩阵算式，要在“核—像—不变子空间—特征结构”之间来回翻译；矩阵的相似分类最终服务于{{1}}。","a":["线性变换的结构"]}]},{"id":"c7","no":"07","title":"Jordan 标准形","fan_pages":"书内 p418–498","level":3,"cards":[{"id":"c7-01","level":3,"tag":"不变因子","source":"樊书 §7.1，p418–425","q":"λ-矩阵的 Smith 标准形中，不变因子满足 d₁(λ)|d₂(λ)|⋯|dᵣ(λ)；最高次不变因子给出矩阵的{{1}}。","a":["最小多项式"]},{"id":"c7-02","level":3,"tag":"初等因子","source":"樊书 §7.1，p418–425","q":"初等因子由不可约多项式的幂构成；在复数域上，因子 (λ−λ₀)^k 对应一个大小为{{1}}、特征值为{{2}}的 Jordan 块。","a":["k","λ₀"]},{"id":"c7-03","level":3,"tag":"最小多项式","source":"樊书 §7.2，p426–435","q":"最小多项式 m_A(λ) 是使 m_A(A)=0 的首一多项式中次数{{1}}者；它一定整除特征多项式 χ_A(λ)。","a":["最低"]},{"id":"c7-04","level":3,"tag":"Hamilton–Cayley","source":"樊书 §7.4，p450–457","q":"Hamilton–Cayley 定理：矩阵的特征多项式 χ_A(λ) 代入 A 后等于{{1}}；因此 χ_A 是 A 的一个{{2}}多项式。","a":["0","零化"]},{"id":"c7-05","level":3,"tag":"Jordan","source":"樊书 §7.3、§7.5，p436–469","q":"A 可对角化，当且仅当每个特征值的 Jordan 块全部为{{1}}阶；等价地，最小多项式没有{{2}}。","a":["1","重因式"]},{"id":"c7-06","level":3,"tag":"重数","source":"樊书 §7.2、§7.5，p426–469","q":"特征值 λ 的代数重数是 χ_A 中 λ 的重数；几何重数是 dim ker(A−λE)，等于该特征值对应 Jordan 块的{{1}}，且不超过{{2}}。","a":["个数","代数重数"]},{"id":"c7-07","level":3,"tag":"幂零","source":"樊书 §7.5，p458–469","q":"幂零矩阵 N 满足 N^k=0；其 Jordan 形只有特征值{{1}}的 Jordan 块，且最大 Jordan 块大小等于 N 的{{2}}。","a":["0","幂零指数"]},{"id":"c7-08","level":3,"tag":"相似判定","source":"樊书 §7.1–§7.5，p418–469","q":"在复数域上，两个矩阵相似的充要条件是它们具有相同的{{1}}；不能只凭特征多项式和最小多项式就无条件判定相似。","a":["初等因子（或 Jordan 结构）"]},{"id":"c7-09","level":3,"tag":"多项式作用","source":"樊书 §7.2、§7.4，p426–457","q":"若 f(A)=0，则最小多项式 m_A 必整除 f；若 (m_A,f)=1，则 f(A){{1}}，且其逆可表示为 A 的{{2}}。","a":["可逆","多项式"]},{"id":"c7-10","level":2,"tag":"高阶入口","source":"樊书 §7.6，p470–492","q":"给出矩阵多项式关系时，先把它改写成零化多项式，再比较 m_A、χ_A 与各特征值的{{1}}，最后恢复 Jordan 块大小。","a":["代数重数、几何重数"]}]},{"id":"c8","no":"08","title":"二次型与实对称矩阵","fan_pages":"书内 p500–578","level":3,"cards":[{"id":"c8-01","level":2,"tag":"双线性函数","source":"樊书 §8.1，p500–510","q":"二次型 f(X)=XᵀAX 只取决于 A 的{{1}}部分；因为 XᵀKX=0 对任意反对称矩阵 K 成立。","a":["对称"]},{"id":"c8-02","level":3,"tag":"合同","source":"樊书 §8.2，p511–524","q":"作非退化线性替换 X=CY 后，二次型矩阵变为 B={{1}}；这种关系叫{{2}}，不要和相似变换混淆。","a":["CᵀAC","合同"]},{"id":"c8-03","level":3,"tag":"标准形","source":"樊书 §8.2，p511–524","q":"实二次型的规范形由正、负、零三类平方项的个数决定，分别称为正惯性指数、负惯性指数和{{1}}；三者之和等于变量个数。","a":["零惯性指数"]},{"id":"c8-04","level":3,"tag":"惯性","source":"樊书 §8.2，p511–524","q":"Sylvester 惯性定理说明，二次型规范形中正、负、零平方项的个数在任意非退化替换下都{{1}}；具体标准形中的非零系数本身不具有{{2}}。","a":["不变","唯一性"]},{"id":"c8-05","level":3,"tag":"正定","source":"樊书 §8.3，p525–545","q":"实对称矩阵 A 正定的等价条件包括：xᵀAx>0（x≠0）、A 的全部特征值{{1}}、全部顺序主子式{{2}}。","a":["为正","为正"]},{"id":"c8-06","level":3,"tag":"半正定","source":"樊书 §8.3，p525–545","q":"半正定不能只由“顺序主子式都非负”判定；稳妥判据是实对称矩阵的{{1}}非负，或{{2}}主子式全部非负。","a":["全部特征值","全部"]},{"id":"c8-07","level":3,"tag":"Schur 补","source":"樊书 §8.3、§8.5，p525–572","q":"分块对称矩阵 [[A,B],[Bᵀ,D]] 在 A 正定时正定，当且仅当 Schur 补 D−BᵀA⁻¹B{{1}}；使用该公式前必须先写明 A{{2}}。","a":["正定","可逆"]},{"id":"c8-08","level":3,"tag":"实对称矩阵","source":"樊书 §8.4，p546–556","q":"实对称矩阵的特征值全为{{1}}；属于不同特征值的特征向量{{2}}；因此它可以被正交矩阵正交对角化。","a":["实数","正交"]},{"id":"c8-09","level":3,"tag":"判别边界","source":"樊书 §8.3–§8.5，p525–572","q":"题目出现“正定/半正定/不定”时，先确认矩阵是否{{1}}；不对称矩阵不能直接套用实对称矩阵的特征值与主子式判据。","a":["实对称"]},{"id":"c8-10","level":2,"tag":"跨章","source":"樊书 §8.1–§8.5，p500–572","q":"二次型高阶题的主线是：对称矩阵表示 → 合同变换 → 惯性分类 → 正定性；不要把“配方算出一个对角矩阵”误当作{{1}}。","a":["完成了全部理论判断"]}]},{"id":"c9","no":"09","title":"欧氏空间","fan_pages":"书内 p580–661","level":3,"cards":[{"id":"c9-01","level":2,"tag":"内积","source":"樊书 §9.1，p580–594","q":"实线性空间上的内积满足对称性、关于每个变量的{{1}}性，以及正定性 (α,α)≥0 且等号当且仅当 α={{2}}。","a":["线性","0"]},{"id":"c9-02","level":3,"tag":"Cauchy–Schwarz","source":"樊书 §9.1，p580–594","q":"Cauchy–Schwarz 不等式为 |(α,β)|≤{{1}}；等号成立的充要条件是 α、β{{2}}。","a":["|α|·|β|","线性相关"]},{"id":"c9-03","level":2,"tag":"正交","source":"樊书 §9.1，p580–594","q":"向量 α、β 正交的定义是 (α,β)={{1}}；非零正交向量组必线性{{2}}。","a":["0","无关"]},{"id":"c9-04","level":3,"tag":"Gram–Schmidt","source":"樊书 §9.1，p580–594","q":"Schmidt 正交化每一步都从当前向量中减去它在前面已得正交向量上的{{1}}，再单位化得到标准正交组。","a":["正交投影"]},{"id":"c9-05","level":3,"tag":"度量矩阵","source":"樊书 §9.1、§9.4，p580–638","q":"给定基下 (α,β)=XᵀGY 的度量矩阵 G 必须{{1}}且{{2}}；换基后 G′=CᵀGC。","a":["对称","正定"]},{"id":"c9-06","level":3,"tag":"正交补","source":"樊书 §9.1、§9.4，p580–638","q":"有限维欧氏空间中，V=W⊕W^⊥，且 dim W+dim W^⊥={{1}}；W 与 W^⊥ 的交只有{{2}}。","a":["dim V","0"]},{"id":"c9-07","level":3,"tag":"Gram 矩阵","source":"樊书 §9.4，p628–634","q":"向量组 α₁,…,αₛ 的 Gram 矩阵为 G=((αᵢ,αⱼ))；该组线性无关的充要条件是 Gram 矩阵{{1}}。","a":["可逆（或正定）"]},{"id":"c9-08","level":3,"tag":"正交变换","source":"樊书 §9.2，p595–615","q":"正交变换的等价刻画包括保持内积、保持长度、保持距离、保持正交性；在标准基下其矩阵 Q 满足 QᵀQ={{1}}。","a":["E"]},{"id":"c9-09","level":3,"tag":"对称变换","source":"樊书 §9.1、§9.5，p580–655","q":"欧氏空间中的对称变换满足 (Tα,β)={{1}}(α,Tβ)；不同特征值的特征向量{{2}}，并可取标准正交基把矩阵化为对角形。","a":["(α,Tβ)","正交"]},{"id":"c9-10","level":2,"tag":"正规矩阵","source":"樊书 §9.5，p635–655","q":"正规矩阵的核心关系是 AAᵀ={{1}}（实情形）或 AA*={{2}}（复情形）；相关谱结构要和正交/酉变换一起判断。","a":["AᵀA","A*A"]}]},{"id":"c10","no":"10","title":"竞赛试题集萃（不纳入801主线）","fan_pages":"书内 p662–677","level":1,"disabled":true,"cards":[]}]}</script>
+<script>
+(() => {
+  const STORE = 'fan-cloze-v1:';
+  const panels = [...document.querySelectorAll('.chapter-panel')];
+  const tabs = [...document.querySelectorAll('.chapter-tab:not(.disabled)')];
+  const search = document.querySelector('#search');
+  const statusline = document.querySelector('#statusline');
+  let current = location.hash.slice(1) || 'c2';
+  let level = 'all';
+
+  const norm = (s) => String(s || '').toLowerCase().replace(/[\s，。、“”‘’：；（）()【】\[\]<>＝=+·]/g, '');
+  const stateKey = (id) => STORE + id;
+  const getState = (id) => { try { return JSON.parse(localStorage.getItem(stateKey(id)) || '{}'); } catch (_) { return {}; } };
+  const saveState = (card) => {
+    const inputs = [...card.querySelectorAll('.cloze-input')].map(x => x.value);
+    const status = card.querySelector('.card-status')?.value || 'unfinished';
+    try { localStorage.setItem(stateKey(card.dataset.cardId), JSON.stringify({inputs, status})); } catch (_) {}
+  };
+  const restoreCard = (card) => {
+    const st = getState(card.dataset.cardId);
+    [...card.querySelectorAll('.cloze-input')].forEach((x, i) => x.value = st.inputs?.[i] || '');
+    const select = card.querySelector('.card-status');
+    if (select) select.value = st.status || (st.flagged ? 'done-review' : 'unfinished');
+    card.classList.toggle('review-due', select?.value === 'done-review');
+    card.classList.toggle('recovered', select?.value === 'recovered');
+  };
+  const answerList = (card) => JSON.parse(card.querySelector('.answer-line').dataset.answers);
+  const setAnswers = (card, show) => {
+    const answers = answerList(card);
+    card.classList.toggle('show-answers', show);
+    card.querySelectorAll('.answer').forEach((el, i) => el.textContent = answers[i] || '');
+    card.querySelector('.reveal-card').textContent = show ? '隐藏答案' : '显示答案';
+  };
+  const checkCard = (card) => {
+    const answers = answerList(card);
+    let ok = 0;
+    card.querySelectorAll('.cloze-input').forEach((input, i) => {
+      const good = norm(input.value) === norm(answers[i]);
+      input.classList.toggle('correct', good && input.value.trim() !== '');
+      input.classList.toggle('wrong', !good && input.value.trim() !== '');
+      if (good) ok++;
+    });
+    const result = card.querySelector('.result');
+    result.textContent = `${ok}/${answers.length} 个空形式匹配参考 · 不代替你的判定`;
+    result.className = 'result ref';
+  };
+  const activePanel = () => document.querySelector('.chapter-panel.active');
+  const apply = () => {
+    const panel = activePanel(); if (!panel) return;
+    const needle = norm(search.value);
+    let visible = 0, total = 0;
+    panel.querySelectorAll('.cloze-card').forEach(card => {
+      total++;
+      const hit = (!needle || norm(card.dataset.search).includes(needle)) && (level === 'all' || card.dataset.level === level);
+      card.classList.toggle('hidden', !hit); if (hit) visible++;
+    });
+    const inputs = panel.querySelectorAll('.cloze-input').length;
+    statusline.textContent = `${visible}/${total} 张卡 · ${inputs} 个空`;
+  };
+  const activate = (id) => {
+    const target = document.querySelector(`.chapter-panel[data-chapter="${id}"]`);
+    if (!target) return;
+    current = id;
+    panels.forEach(p => p.classList.toggle('active', p === target));
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.chapter === id));
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    search.value = ''; level = 'all';
+    document.querySelectorAll('.filter-btn[data-level]').forEach(b => b.classList.toggle('active', b.dataset.level === 'all'));
+    apply();
+  };
+  document.querySelectorAll('.cloze-card').forEach(card => {
+    restoreCard(card);
+    card.querySelectorAll('.cloze-input').forEach(input => input.addEventListener('input', () => saveState(card)));
+    card.querySelector('.card-status')?.addEventListener('change', (e) => {
+      card.classList.toggle('review-due', e.target.value === 'done-review');
+      card.classList.toggle('recovered', e.target.value === 'recovered');
+      saveState(card);
+    });
+    card.querySelector('.check-card').addEventListener('click', () => checkCard(card));
+    card.querySelector('.reveal-card').addEventListener('click', () => setAnswers(card, !card.classList.contains('show-answers')));
+    card.querySelector('.clear-card').addEventListener('click', () => {
+      card.querySelectorAll('.cloze-input').forEach(x => { x.value=''; x.classList.remove('correct','wrong'); });
+      card.querySelector('.card-status').value='unfinished';
+      card.classList.remove('review-due','recovered');
+      card.querySelector('.result').textContent=''; saveState(card);
+    });
+  });
+  tabs.forEach(t => t.addEventListener('click', () => activate(t.dataset.chapter)));
+  document.querySelectorAll('.filter-btn[data-level]').forEach(b => b.addEventListener('click', () => { level = b.dataset.level; document.querySelectorAll('.filter-btn[data-level]').forEach(x => x.classList.toggle('active', x === b)); apply(); }));
+  search.addEventListener('input', apply);
+  document.querySelector('#show-all').addEventListener('click', () => activePanel()?.querySelectorAll('.cloze-card').forEach(c => setAnswers(c, true)));
+  document.querySelector('#hide-all').addEventListener('click', () => activePanel()?.querySelectorAll('.cloze-card').forEach(c => setAnswers(c, false)));
+  document.querySelector('#random-card').addEventListener('click', () => {
+    const visible = [...(activePanel()?.querySelectorAll('.cloze-card:not(.hidden)') || [])];
+    const card = visible[Math.floor(Math.random() * visible.length)]; if (card) { card.scrollIntoView({behavior:'smooth', block:'center'}); card.animate([{boxShadow:'0 0 0 3px rgba(37,99,235,.35)'},{boxShadow:'none'}],{duration:900}); }
+  });
+  window.addEventListener('hashchange', () => activate(location.hash.slice(1) || 'c2'));
+  activate(current);
+})();
+</script>
+</body>
+</html>

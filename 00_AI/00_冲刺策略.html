@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研冲刺策略 · 25 天</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#20242e;--muted:#5c6575;--line:#e4e7f0;--acc:#17548a;--acc-soft:#e8f1fa;
+      --red:#c92a2a;--red-bg:#fdefee;--green:#2f9e44;--green-bg:#eefaf0;--orange:#d9480f;--orange-bg:#fff4e6;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161d;--card:#1c1f29;--ink:#e7eaf2;--muted:#9aa3b5;--line:#2b3140;
+      --acc:#74b3ea;--acc-soft:#182633;--red:#ff8787;--red-bg:#2a1a1a;--green:#69db7c;--green-bg:#13251a;--orange:#ffa94d;--orange-bg:#2a2113;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink)}
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.cd{min-width:96px;text-align:center;background:var(--acc-soft);border:1px solid var(--acc);border-radius:11px;padding:7px 10px}
+.cd b{display:block;font-size:32px;line-height:1.05;color:var(--acc);font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--muted)}
+.cd em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:1px}
+.htext{flex:1;min-width:220px;font-size:13.5px;line-height:1.75}
+.htext b{color:var(--acc)}
+.htext .dim{color:var(--muted)}
+.note{background:var(--red-bg);border:1px solid var(--red);border-radius:9px;padding:9px 12px;font-size:12.5px;color:var(--red);margin:0 0 14px;line-height:1.6}
+h2{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:6px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;color:var(--muted);font-weight:600;background:var(--gray-bg,var(--acc-soft))}
+tr:last-child td{border-bottom:0}
+td.t{font-weight:600;white-space:nowrap}
+td.d{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-right:3px}
+.tag.A{background:var(--red-bg);color:var(--red)}
+.tag.B{background:var(--orange-bg);color:var(--orange)}
+.tag.C{background:var(--acc-soft);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:11px;padding:10px 13px;margin:8px 0}
+.card.keep{border-left-color:var(--green)}
+.card.drop{border-left-color:var(--red)}
+.card h3{margin:0 0 4px;font-size:14.5px;font-weight:600}
+.card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+ul{margin:6px 0;padding-left:18px;font-size:13px;line-height:1.7}
+ul li{margin:4px 0}
+.foot{margin-top:24px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
+b.k{color:var(--acc)}
+</style>
+<link rel="stylesheet" href="../02_数学分析/01_数分-考纲课本/_html_assets/shell.css">
+</head>
+<body>
+<header class="appbar"><div class="inner">
+  <nav class="pagenav"><a href="00_今日状态.html">今日状态</a><a href="00_页面总入口.html">页面总入口</a><a href="00_真题库.html">真题库</a><a href="00_复习队列.html">复习队列</a><a href="00_冲刺策略.html" class="cur">冲刺策略</a><a href="../03_高等代数/03_樊启斌/00_樊书知识点填空.html">樊书填空</a></nav>
+  <h1>考研冲刺策略 <span class="sub">25 天取舍 · 2026-11-24 重算</span></h1>
+</div></header>
+<main class="page">
+
+  <section class="hero">
+    <div class="cd"><b id="days">25</b><span>自然日</span><em>距 12-19 初试</em></div>
+    <div class="cd"><b>21</b><span>有效日</span><em>每周 6 天</em></div>
+    <div class="htext">
+      <div><b>21 个有效日装不下「数分 08–18 全覆盖＋高代 09＋六题族」到 A 档。</b></div>
+      <div class="dim">全量 A 档已放弃，只保得分底盘：高频、可独立成题、D2/D3 能短期转化；D4 只练入口和关键步骤。</div>
+      <div class="dim">目标不是把 18 章都过一遍，是让会做的题在考场上写得出来。</div>
+    </div>
+  </section>
+
+  <div class="note">原「60 天功利取舍表」（2026-10-20）作废：52 天预算（数分 34＋高代 18）在只剩 21 有效日时无法成立。本页取代它，历史 60 天版只作基线存档。</div>
+
+  <h2>三档定义（压缩版）</h2>
+  <table>
+    <thead><tr><th>档</th><th>含义</th><th>出口标准</th><th>预算上限</th></tr></thead>
+    <tbody>
+      <tr><td class="t"><span class="tag A">A</span>必写</td><td>高频主力，能独立成题</td><td>闭卷写出定义/定理条件＋关键入口＋独立做 1 道代表题</td><td class="d">2 天/章</td></tr>
+      <tr><td class="t"><span class="tag B">B</span>代表题</td><td>中频或高频联动</td><td>记住核心定理条件，会判「这题属于哪族」</td><td class="d">半天</td></tr>
+      <tr><td class="t"><span class="tag C">C</span>只过/不碰</td><td>低频独立命题或纯工具</td><td>认得出、会查、会套；不刷题、不记笔记、不设复测</td><td class="d">0</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;color:var(--muted)"><b class="k">判档铁律</b>：一道题卡住超过 15 分钟且不属于 A 档 → 记题号跳过，不解决。</p>
+
+  <h2>数学分析 · 只保 5 章得分底盘（8 天）</h2>
+  <table>
+    <thead><tr><th>章</th><th>为什么保它</th><th>出口</th><th>预算</th></tr></thead>
+    <tbody>
+      <tr><td class="t">14 数项级数</td><td>高频独立命题，判别法一学就能用</td><td>判别法选择表＋1 道余项估计</td><td class="d">2 天</td></tr>
+      <tr><td class="t">15 函数列/函数项级数</td><td>高频高区分；至少拿定义＋交换律</td><td>一致收敛定义＋三条交换律条件＋2 反例</td><td class="d">2 天</td></tr>
+      <tr><td class="t">16 反常积分</td><td>高频判别题，好拿分</td><td>拆区间＋Dirichlet/Abel 判别</td><td class="d">1 天</td></tr>
+      <tr><td class="t">09 多变量微分学</td><td>高频；隐函数/Lagrange 独立成题</td><td>偏导/可微/隐函数定理条件＋1 道约束极值</td><td class="d">2 天</td></tr>
+      <tr><td class="t">10 多重积分</td><td>高频；换序/坐标，先画区域</td><td>换序 1 题＋极/球坐标换元 1 题</td><td class="d">1 天</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;color:var(--muted)">真实前沿：数分第 08–18 章共 11 章从未开章（无 state.md），01–07 已覆盖。25 天不可能开完 11 章，只挑最高频、最能独立拿分的 5 章。</p>
+
+  <h2>高等代数 · 只保 4 项（8 天）</h2>
+  <table>
+    <thead><tr><th>项</th><th>为什么保它</th><th>出口</th><th>预算</th></tr></thead>
+    <tbody>
+      <tr><td class="t">07 收口＋题族①秩/核/像</td><td><b class="k">7/7 年出现</b>，最高频、D2/D3 可转化</td><td>四个基本子空间＋秩-零化度，2 题</td><td class="d">2 天</td></tr>
+      <tr><td class="t">09 欧几里得空间</td><td>唯一未开的高代章</td><td>内积/Schmidt/正交变换判定各 1＋1 道证明</td><td class="d">2 天</td></tr>
+      <tr><td class="t">题族②结构行列式</td><td>高频；与 02 章联动，11-18 刚读过</td><td>三对角/循环/低秩修正，先递推不展开</td><td class="d">2 天</td></tr>
+      <tr><td class="t">题族③正定分块＋题族④Jordan 入口</td><td>D4 区分度来源</td><td>Schur 补＋给矩阵求 Jordan（D4 只练入口）</td><td class="d">2 天</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;color:var(--muted)">真实前沿：高代 01–08 已覆盖（07 在途、08 只读），第 09 章未开章。高代 D4 占 38%，剩余时间只练能稳定拿分的秩核像＋补 09，D4 只练入口。</p>
+
+  <h2>时间账（不许美化）</h2>
+  <table>
+    <thead><tr><th>用途</th><th>天数</th></tr></thead>
+    <tbody>
+      <tr><td>专业课主线（数分 8＋高代 8）</td><td class="d">16</td></tr>
+      <tr><td>整卷限时（610、801 各 1 套，12-15 / 12-16）</td><td class="d">2</td></tr>
+      <tr><td>最后收口（12-17/18：错题二刷＋条件清单＋限时取舍）</td><td class="d">2</td></tr>
+      <tr><td>缓冲</td><td class="d">1</td></tr>
+      <tr><td><b class="k">合计有效日</b></td><td class="d"><b>21</b></td></tr>
+    </tbody>
+  </table>
+
+  <h2>明确不碰（到期都不看也不心疼）</h2>
+  <div class="card drop">
+    <h3>数分 · 降 C / 不碰</h3>
+    <p>08 多变量连续、11 曲线积分、12 曲面积分、13 场论、17 Fourier、18 含参积分 —— 只认结论；18 的「换序条件」并入 15 章交换律口诀。§5.4 复杂有理化、§7 物理应用细节、Cesàro/平方平均证明。</p>
+  </div>
+  <div class="card drop">
+    <h3>高代 · 只认结论</h3>
+    <p>题族⑤交换/矩阵方程、题族⑥直和/投影；第 10 章（考纲外）、§8.7 有理标准形习题。</p>
+  </div>
+  <div class="card keep">
+    <h3>始终不做</h3>
+    <p>任何「重做全套课本习题」、任何新工具、任何目录/笔记重构。</p>
+  </div>
+
+  <h2>政治英语（每日固定，不占上面预算）</h2>
+  <ul>
+    <li><b class="k">政治</b>：11-21 起已强制进表，每日 ≤45 分钟、专业课验收后；真题选择题错因复盘＋12 月肖四肖八。</li>
+    <li><b class="k">英语</b>：每周 ≤2 套真题＋每日背词，做完当次复盘；不做额外专项、不新增体系。</li>
+  </ul>
+
+  <h2>每周固定动作</h2>
+  <ul>
+    <li>每两周一次：半套限时（90 分钟），只测「能不能在时间内写出第一问」。</li>
+    <li>考前最后 3 天（12-16 起）停止开新章，只做错题二刷、条件清单、题型入口定位和限时取舍训练。</li>
+  </ul>
+
+  <div class="foot">
+    <b class="k">记录口径</b>：本页是投入排序，不是掌握证据。每章结束只记三件事——闭卷写出什么、哪道题独立做出、哪道题卡住；不记「看了几遍」。手写照片是「独立做出」的唯一依据；提示后完成、已核答案、口述复现各自单列，不合并成掌握。<br>
+    由 Hermes 维护，2026-11-24 重算；原表见 vault「60 天功利取舍表.md」。
+  </div>
+</main>
+<script>
+(function(){
+  var EXAM = new Date("2026-12-19T08:30:00+08:00");
+  var now = new Date();
+  var days = Math.ceil((EXAM - now)/86400000);
+  var el = document.getElementById("days");
+  if (el) el.textContent = days >= 0 ? days : ("+" + (-days));
+})();
+</script>
+</body>
+</html>
