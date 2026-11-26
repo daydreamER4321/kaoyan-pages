@@ -50,6 +50,8 @@
 </div>
 </div>
 </header>
+<section class="mindmap-ref" aria-label="本章复合式思维导图" style="margin:12px 0;padding:10px 13px;border-left:4px solid #2f6fb3;background:#f3f7fb;border-radius:7px;font-size:13px"><b>本章复合式思维导图：</b> <a href="../../03_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/04_S4_%E5%A4%9A%E5%85%83%E5%BE%AE%E7%A7%AF%E5%88%86_%E5%A4%8D%E5%90%88%E5%BC%8F%E5%AF%BC%E5%9B%BE.md">打开 Markdown 导图文件</a><span style="color:#687386">（固定向右逻辑图）</span></section>
+
 <div class="wrap">
 <section id="kaogang">
 <h2><span class="h2-no">00</span>考纲对照</h2>
@@ -86,11 +88,13 @@
 <p>设开集 $D\subset\mathbb R^n$，$f\colon D\to\mathbb R$。单位向量 $\boldsymbol u$（$\Vert\boldsymbol u\Vert=1$）叫一个<b>方向</b>。若极限</p>
 <div class="formula">$$\lim_{t\to0}\frac{f(\boldsymbol x_0+t\boldsymbol u)-f(\boldsymbol x_0)}{t}\tag{1}$$</div>
 <p>存在且有限，称 $f$ 在 $\boldsymbol x_0$ 处沿 $\boldsymbol u$ 的<b>方向导数</b>，记 $\dfrac{\partial f}{\partial\boldsymbol u}(\boldsymbol x_0)$。它就是 $\varphi'(0)$（$\varphi(t)=f(\boldsymbol x_0+t\boldsymbol u)$）——计算归约为一元导数；$-\boldsymbol u$ 方向的值与它差一个符号。</p>
+<div class="note n-key"><span class="note-t">困惑｜非单位向量能不能直接定义方向导数</span>能。非零 $\boldsymbol v$ 也可以取 $D_{\boldsymbol v}f=\lim_{t\to0}\frac{f(\boldsymbol x_0+t\boldsymbol v)-f(\boldsymbol x_0)}{t}$，并且 $D_{c\boldsymbol v}f=c\,D_{\boldsymbol v}f$（$c\neq0$）——乘非零常数不改变存在性，只改变数值。要求 $\Vert\boldsymbol u\Vert=1$ 是为了让结果表示「每单位长度的变化率」；题目给非单位向量 $\boldsymbol v$ 时，按教材约定换成 $\boldsymbol u=\boldsymbol v/\Vert\boldsymbol v\Vert$ 计算，再按需要乘回 $\Vert\boldsymbol v\Vert$。</div>
 </div>
 <div class="card c-def">
 <div class="card-head"><span class="chip chip-def">偏导数</span><span class="ctitle">沿坐标方向的方向导数</span><span class="pg">课本 p.1–3</span></div>
 <p>沿坐标向量 $\boldsymbol e_i$ 的方向导数称第 $i$ 个<b>一阶偏导数</b>，记 $\dfrac{\partial f}{\partial x_i}(\boldsymbol x_0)$ 或 $\mathrm D_if(\boldsymbol x_0)$（$\mathrm D_i=\dfrac{\partial}{\partial x_i}$ 为偏微分算子）。计算时只对第 $i$ 个变数求导、其余视常数。</p>
 <div class="note n-tip"><span class="note-t">几何意义</span>二元时 $\dfrac{\partial f}{\partial x}(x_0,y_0)$ 是截线 $\{z=f(x,y),\ y=y_0\}$ 的切线斜率，$\dfrac{\partial f}{\partial y}$ 同理。</div>
+<div class="note n-key"><span class="note-t">困惑｜方向向量不是当前点</span>把 $\boldsymbol u=(0,1,0)$ 代进函数，并不是把点变成 $(0,1,0)$。当前点 $P=(x,y,z)$ 固定不动，沿 $y$ 轴移动之后是 $P+t\boldsymbol e_2=(x,y+t,z)$；$x,z$ 保持原值。所以「求 $f_y$ 时把 $x,z$ 当常数」不是约定，而是这条坐标直线上 $x,z$ 本来就没有变。只有在原点沿 $y$ 轴考察时才有 $x=z=0$，余弦项才退化成常数 $1$。</div>
 </div>
 <div class="card c-ex">
 <div class="card-head"><span class="chip chip-ex">例 1 ★</span><span class="ctitle">方向导数存在，却可以不连续</span><span class="pg">课本 p.2</span></div>
@@ -98,6 +102,7 @@
 <div class="formula">$$\varphi(t)=f(t\cos\theta,t\sin\theta)=2\cos\theta\sin\theta=\sin2\theta,$$</div>
 <p>而 $\varphi(0)=1$：仅当 $\theta=\pi/4,5\pi/4$ 时方向导数存在（等于 0），其余方向 $\varphi'(0)$ 不存在——$f$ 在原点甚至无极限，却沿两个方向可导：<b>方向导数与连续、可微无必然关联</b>。</p>
 <div class="note n-warn"><span class="note-t">操作要点</span>固定方向后先把 $\varphi(t)$ 写出来（此处是常数函数），再检查 $t=0$ 处是否连续。</div>
+<div class="note n-key"><span class="note-t">困惑｜$t$ 和 $\boldsymbol u$ 是两件事</span>$\boldsymbol u$ 只定方向（单位向量），$t$ 是沿该方向走的距离参数（可正可负，趋于 $0$），实际位移是 $t\boldsymbol u$。所以代进 $f$ 的是 $(t\cos\theta,t\sin\theta)$，不是 $\boldsymbol u$ 本身。$\varphi(t)=f(\boldsymbol x_0+t\boldsymbol u)$ 的含义是「把多元函数限制在这条直线上」得到的一元函数，方向导数就是 $\varphi'(0)$——和一元导数 $\lim_{t\to0}\frac{g(x_0+t)-g(x_0)}{t}$ 是同一个结构，只是出发点从 $x_0$ 换成了 $\boldsymbol x_0+t\boldsymbol u$。</div>
 </div>
 <div class="card c-ex">
 <div class="card-head"><span class="chip chip-ex">例 2、例 3</span><span class="ctitle">偏导数计算与「处处不可导」的形状</span><span class="pg">课本 p.3</span></div>
@@ -115,6 +120,7 @@
 <div class="formula">$$f(\boldsymbol x_0+\boldsymbol h)-f(\boldsymbol x_0)=\sum_{i=1}^{n}\lambda_i h_i+o(\Vert\boldsymbol h\Vert)\quad(\Vert\boldsymbol h\Vert\to0),\tag{1}$$</div>
 <p>其中 $\lambda_i$ 不依赖 $\boldsymbol h$，则称 $f$ 在 $\boldsymbol x_0$ 处<b>可微</b>，$\mathrm df(\boldsymbol x_0)(\boldsymbol h)=\sum\lambda_i h_i$ 称为<b>微分</b>（改变量的线性主要部分）。取 $\boldsymbol h=(h_1,0,\cdots,0)$ 令 $h_1\to0$ 得 $\lambda_i=\mathrm D_if(\boldsymbol x_0)$：<b>可微时诸偏导存在</b>，且</p>
 <div class="formula">$$\mathrm df(\boldsymbol x_0)=\sum_{i=1}^{n}\frac{\partial f(\boldsymbol x_0)}{\partial x_i}\,\mathrm dx_i,\qquad \mathrm df(\boldsymbol x_0)(\boldsymbol h)=Jf(\boldsymbol x_0)\boldsymbol h.$$</div>
+<div class="note n-key"><span class="note-t">困惑｜$\mathrm df(\boldsymbol x_0)$ 后面为什么还要 $\boldsymbol h$</span>$\mathrm df(\boldsymbol x_0)$ 是一个<b>线性映射</b>（规则），$\boldsymbol h$ 是喂给这个规则的具体小位移；同一个 $\mathrm df(\boldsymbol x_0)$ 作用在不同的 $\boldsymbol h$ 上得到不同数值。一元函数里这个 $\boldsymbol h$ 就是 $\mathrm dx$，教材省略括号才写成 $\mathrm dy=f'(x)\mathrm dx$；多元情形写不出单个系数，只能保留 $\mathrm df(\boldsymbol x_0)(\boldsymbol h)=Jf(\boldsymbol x_0)\boldsymbol h$。这里的 $\boldsymbol h$ 是任意小位移（方向、长度都不限定），取定方向后的 $t\boldsymbol u$ 只是其中一种。</div>
 </div>
 <div class="card c-thm">
 <div class="card-head"><span class="chip chip-thm">定理 9.2.1、9.2.2</span><span class="ctitle">可微必连续；可微的等价形式</span><span class="pg">课本 p.6–7</span></div>
@@ -127,10 +133,12 @@
 <div class="card-head"><span class="chip chip-thm">定理 9.2.3</span><span class="ctitle">偏导数连续 ⟹ 可微</span><span class="pg">课本 p.8</span></div>
 <p>若 $\mathrm D_if$（$i=1,\cdots,n$）在 $\boldsymbol x_0$ 的某邻域存在且在 $\boldsymbol x_0$ 连续，则 $f$ 在 $\boldsymbol x_0$ 处可微（证明：对维数归纳 + 一元中值定理 + 定理 9.2.2 合并）。</p>
 <div class="note n-warn"><span class="note-t">充分而非必要</span>$f=(x^2+y^2)\sin\frac1{x^2+y^2}$（$f(0,0)=0$）在原点可微，但两个偏导在原点不连续（练习 9.2 第 6 题）。</div>
+<div class="note n-key"><span class="note-t">困惑｜这个反例里不连续的是谁</span>$f=(x^2+y^2)\sin\frac1{x^2+y^2}$（$f(0,0)=0$）在原点<b>连续且可微</b>：$|f|\leqslant r^2$ 说明振幅被压到 $0$，进而 $f=o(r)$，$\mathrm df(\boldsymbol 0)=0$。<b>不连续的是 $f_x,f_y$ 这两个偏导函数在原点</b>——$f$ 本身没有任何间断点。机制：振幅 $r^2$ 把函数值压死了，但求偏导时 $\sin\frac1{r^2}$ 的导数带出 $\frac1{r^4}$，乘回 $r^2$ 后仍是 $\frac1{r^2}$ 量级，沿 $y=0$ 为 $-\frac2x\cos\frac1{x^2}$，无界。所以这条反例证明的是「可微 $\nRightarrow$ 偏导连续」，不是「连续 $\nRightarrow$ 可微」。</div>
 </div>
 <div class="card c-plain">
 <div class="card-head"><span class="chip chip-ghost">概念</span><span class="ctitle">Jacobi 矩阵与梯度</span><span class="pg">课本 p.5–12</span></div>
 <p>$Jf(\boldsymbol x)=(\mathrm D_1f(\boldsymbol x),\cdots,\mathrm D_nf(\boldsymbol x))$ 称 <b>Jacobi 矩阵</b>（$1\times n$），地位相当于单变量导数；也记 $\operatorname{grad}f$ 或 $\nabla f$，称<b>梯度</b>。</p>
+<div class="note n-key"><span class="note-t">困惑｜Jacobi 矩阵要精学到什么程度</span>本页只需认得一行：$Jf(\boldsymbol x)$ 是 $1\times n$ 行向量，$\mathrm df(\boldsymbol x_0)(\boldsymbol h)=Jf(\boldsymbol x_0)\boldsymbol h$ 只是把 $\sum_i\frac{\partial f}{\partial x_i}h_i$ 写成矩阵乘法，并且 $\operatorname{grad}f=Jf$（一个记行、一个记列）。一般的 $m\times n$ 情形在 §9.3（★，低频）；真正吃重的是重积分换元里的 Jacobi 行列式，在后面的章。现在不必系统学。</div>
 </div>
 <div class="card c-thm">
 <div class="card-head"><span class="chip chip-thm">定理 9.2.4</span><span class="ctitle">可微 ⟹ 方向导数公式</span><span class="pg">课本 p.10</span></div>
@@ -336,7 +344,7 @@
 </div>
 <div class="card c-def">
 <div class="card-head"><span class="chip chip-def">定义 9.11.2</span><span class="ctitle">二次型与定型</span><span class="pg">课本 p.70</span></div>
-<p>$Q(\boldsymbol x)=\boldsymbol x^{\mathsf T}A\boldsymbol x=\sum a_{ij}x_ix_j$（$A$ 对称）称二次型。$Q\geqslant0$（$\leqslant0$）恒成立称正（负）定；$\boldsymbol x\neq\boldsymbol0$ 时 $Q>0$（$<0$）称严格正（负）定；存在 $\boldsymbol p,\boldsymbol q$ 使 $Q(\boldsymbol p)<0<Q(\boldsymbol q)$ 称<b>不定</b>。</p>
+<p>$Q(\boldsymbol x)=\boldsymbol x^{\mathsf T}A\boldsymbol x=\sum a_{ij}x_ix_j$（$A$ 对称）称二次型。$Q\geqslant0$（$\leqslant0$）恒成立称正（负）定；$\boldsymbol x\neq\boldsymbol0$ 时 $Q>0$（$<0$）称严格正（负）定；存在 $\boldsymbol p,\boldsymbol q$ 使 $Q(\boldsymbol p)\lt 0\lt Q(\boldsymbol q)$ 称<b>不定</b>。</p>
 </div>
 <div class="card c-thm">
 <div class="card-head"><span class="chip chip-thm">定理 9.11.2–9.11.4</span><span class="ctitle">定型判据</span><span class="pg">课本 p.71–72</span></div>
@@ -361,7 +369,7 @@
 </div>
 <div class="card c-ex">
 <div class="card-head"><span class="chip chip-ex">例 3 ★</span><span class="ctitle">最小二乘法（经验配线）</span><span class="pg">课本 p.75</span></div>
-<p>求直线 $y=ax+b$ 使 $\varphi(a,b)=\sum(ax_i+b-y_i)^{2}$ 最小：驻点方程是线性方程组；由 Cauchy–Schwarz $\big(\sum x_i\big)^{2}<n\sum x_i^{2}$ 知唯一驻点存在；Hesse 阵严格正定 $\Rightarrow$ 最小值点。经验配线</p>
+<p>求直线 $y=ax+b$ 使 $\varphi(a,b)=\sum(ax_i+b-y_i)^{2}$ 最小：驻点方程是线性方程组；由 Cauchy–Schwarz $\big(\sum x_i\big)^{2}\lt n\sum x_i^{2}$ 知唯一驻点存在；Hesse 阵严格正定 $\Rightarrow$ 最小值点。经验配线</p>
 <div class="formula">$$\begin{vmatrix}x&y&1\\ \sum x_i&\sum y_i&n\\ \sum x_i^{2}&\sum x_iy_i&\sum x_i\end{vmatrix}=0,\qquad \text{例：}(0,0),(1,2),(2,2)\ \Rightarrow\ 3x-3y+1=0.$$</div>
 </div>
 <div class="note n-tip"><span class="note-t">闭区域最值三步法（考频最高的流程题）</span>① 内部驻点并算值；② 边界——能参数化就参数化降为一元，不能就转条件极值（§9.12）；③ 比较全部候选值。结论由「连续函数在有界闭集上必取最大最小值」保证。</div>
