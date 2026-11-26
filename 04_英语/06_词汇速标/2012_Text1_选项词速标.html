@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2012 英语一 A篇｜选项词速标</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#202637;--muted:#687084;--line:#dfe3ed;--accent:#3867d6;--red:#d64545;--yellow:#c88900;--green:#198754;--shadow:0 10px 30px #18264d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:22px 18px 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em}.title{margin:3px 0 2px;font-size:clamp(24px,4vw,36px);line-height:1.2}.sub{margin:0;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;color:var(--ink);cursor:pointer}.btn:hover{border-color:var(--accent);color:var(--accent)}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:14px}.pill{padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.pill b{color:var(--ink)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(18px,4vw,34px);min-height:440px}.card-head{display:flex;justify-content:space-between;gap:16px;align-items:center}.number{color:var(--muted);font-size:14px}.word{font-size:clamp(36px,8vw,70px);line-height:1.05;margin:10px 0 5px;letter-spacing:-.03em}.pos{color:var(--muted);font-size:14px}.tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;background:#eef2ff;color:#3855a5;margin-left:7px}.meaning,.example,.note{margin-top:22px}.label{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:5px}.masked{filter:blur(7px);user-select:none;cursor:pointer;transition:.2s}.revealed .masked{filter:none;user-select:text}.meaning-text{font-size:23px;font-weight:650}.example-box{border-left:3px solid #b7c6f6;padding:10px 14px;background:#f7f9ff}.source{color:var(--muted);font-size:13px;margin-top:5px}.note{color:#805d00;background:#fff8df;border:1px solid #f0d98c;padding:10px 13px;border-radius:9px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.mark{flex:1;min-width:120px;border:0;border-radius:10px;padding:12px 10px;color:white;font-weight:700;cursor:pointer}.mark.bad{background:var(--red)}.mark.vague{background:var(--yellow)}.mark.good{background:var(--green)}.mark.active{outline:3px solid #2225;transform:translateY(-1px)}.hint{margin-top:18px;color:var(--muted);font-size:13px}.keyboard{margin-top:22px;background:#eef1f8;border-radius:12px;padding:12px 14px;color:var(--muted);font-size:13px}.keyboard kbd{background:white;border:1px solid #cfd5e3;border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}.list{margin-top:28px}.list h2{font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}.item small{display:block;color:var(--muted)}.item.bad{border-left:4px solid var(--red)}.item.vague{border-left:4px solid var(--yellow)}.item.good{border-left:4px solid var(--green)}.footer{margin-top:22px;color:var(--muted);font-size:13px}.hidden{display:none!important}@media(max-width:600px){main{padding:16px 12px 40px}.card{min-height:500px}.actions{flex-direction:column}.mark{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <div class="eyebrow">英语一 · 2012 · Text 1 / A篇</div>
+      <h1 class="title">选项词速标</h1>
+      <p class="sub">先快速标记，不要求现在背熟。默认遮住释义和例句，按熟悉程度落三档。</p>
+    </div>
+    <div class="toolbar">
+      <a class="btn" href="../../00_AI/00_页面总入口.html">返回总入口</a>
+      <button class="btn" id="shuffle">随机顺序</button>
+      <button class="btn" id="unmarked">只看未标</button>
+      <button class="btn" id="all">显示全部</button>
+      <button class="btn" id="export">导出标记</button>
+    </div>
+  </header>
+  <div class="stats" id="stats"></div>
+  <section class="card" id="card">
+    <div class="card-head"><span class="number" id="counter"></span><span id="questionTag"></span></div>
+    <div class="word" id="word"></div>
+    <div class="pos" id="pos"></div>
+    <div class="meaning"><div class="label">主记义</div><div class="meaning-text masked" id="meaning"></div></div>
+    <div class="example"><div class="label">真题原文对应句</div><div class="example-box masked" id="example"></div><div class="source" id="source"></div></div>
+    <div class="note masked" id="note"></div>
+    <div class="actions">
+      <button class="mark bad" data-mark="bad">1 不会 / 需要补</button>
+      <button class="mark vague" data-mark="vague">2 见过但不稳</button>
+      <button class="mark good" data-mark="good">3 会了 / 放过</button>
+    </div>
+    <div class="hint">标记后自动下一张。也可以先按 <kbd>Space</kbd> 展开，再按数字键。</div>
+    <div class="keyboard"><kbd>1</kbd> 不会　<kbd>2</kbd> 不稳　<kbd>3</kbd> 会　<kbd>Space</kbd> 显示/遮挡　<kbd>Enter</kbd> 下一张　<kbd>←</kbd>/<kbd>→</kbd> 切换　<kbd>R</kbd> 随机</div>
+  </section>
+  <section class="list"><h2>本篇词表（点击跳转）</h2><div class="grid" id="list"></div></section>
+  <p class="footer">来源：2012 年英语一 Text 1 原卷。原文例句保留真题措辞；部分选项词没有在文章中原词出现，页面用“原文对应句”帮助建立语境，不把对应句伪装成该词原句。标记只保存在当前浏览器。</p>
+</main>
+<script>
+const WORDS=[
+{w:'probe',p:'v.',m:'探查；深入调查；追问',q:'23',s:'Join the Club is filled with too much irrelevant detail and not enough exploration of the social and biological factors that make peer pressure so powerful.',src:'Text 1, Para. 4',n:'选项 A：adequately probe social and biological factors。这里不是“随便提到”，而是对因素作深入考察。',tag:'23题'},
+{w:'adequately',p:'adv.',m:'充分地；适当地',q:'23',s:'Join the Club is filled with too much irrelevant detail and not enough exploration of the social and biological factors that make peer pressure so powerful.',src:'Text 1, Para. 4',n:'adequately = enough / sufficiently；选项在问“考察得够不够”，不是问有没有提到。',tag:'23题'},
+{w:'evade',p:'v.',m:'逃避；回避',q:'23',s:'The most glaring flaw of the social cure as it\'s presented here is that it doesn\'t work very well for very long.',src:'Text 1, Para. 4',n:'选项 B 的 evade 是“回避问题”，但作者批评的是书对社会和生物因素探讨不足。',tag:'23题'},
+{w:'flaw',p:'n.',m:'缺陷；瑕疵',q:'23',s:'The most glaring flaw of the social cure as it\'s presented here is that it doesn\'t work very well for very long.',src:'Text 1, Para. 4',n:'glaring flaw = 明显缺陷；flawed 是它的形容词形式。',tag:'23题'},
+{w:'questionable',p:'adj.',m:'可疑的；不确定的；值得怀疑的',q:'25',s:'Far less certain, however, is how successfully experts and bureaucrats can select our peer groups and steer their activities in virtuous directions.',src:'Text 1, Para. 6',n:'选项 D 的核心不是“有害”，而是作者对这种外部操控能否成功持保留态度：far less certain ≈ questionable。',tag:'25题'},
+{w:'desirable',p:'adj.',m:'值得追求的；理想的；令人想要的',q:'25',s:'But in her new book Join the Club, Tina Rosenberg contends that peer pressure can also be a positive force through what she calls the social cure.',src:'Text 1, Para. 1',n:'desirable 偏“值得要/理想”；选项 B 是正面评价。不要把 positive force 和作者最后的保留意见混为一谈。',tag:'25题'},
+{w:'profound',p:'adj.',m:'深刻的；巨大的；影响深远的',q:'25',s:'There\'s no doubt that our peer groups exert enormous influence on our behavior.',src:'Text 1, Para. 5',n:'profound 是“深刻/影响深远”，方向上对应 peer pressure 的影响很大，但作者最后质疑的是外部设计能否成功。',tag:'25题'},
+{w:'harmful',p:'adj.',m:'有害的',q:'25',s:'It usually leads to no good - drinking, drugs and casual sex.',src:'Text 1, Para. 1',n:'harmful 是负面评价；第一段说通常导致坏结果，但最后一段讨论的是外部操控的有效性，不是简单判断 peer pressure 有害。',tag:'25题'},
+{w:'recruit',p:'v.',m:'招募；吸收成员',q:'—',s:'In South Africa, an HIV-prevention initiative known as loveLife recruits young people to promote safe sex among their peers.',src:'Text 1, Para. 2',n:'recruit sb. to do sth. = 招募某人去做某事。',tag:'原文词'},
+{w:'perceptive',p:'adj.',m:'有洞察力的；观察敏锐的',q:'—',s:'The idea seems promising, and Rosenberg is a perceptive observer.',src:'Text 1, Para. 3',n:'perceptive observer = 观察敏锐的人；不要只按 perceive“感知”机械猜。',tag:'原文词'},
+{w:'persuasive',p:'adj.',m:'有说服力的',q:'—',s:'But on the general effectiveness of the social cure, Rosenberg is less persuasive.',src:'Text 1, Para. 4',n:'less persuasive = 说服力较弱；less 不一定是完全否定。',tag:'原文词'},
+{w:'glaring',p:'adj.',m:'明显的；刺眼的；严重的',q:'—',s:'The most glaring flaw of the social cure as it\'s presented here is that it doesn\'t work very well for very long.',src:'Text 1, Para. 4',n:'glaring flaw 是固定搭配感较强的表达：明显的缺陷。',tag:'原文词'},
+{w:'imitate',p:'v.',m:'模仿',q:'24',s:'We unconsciously imitate the behavior we see every day.',src:'Text 1, Para. 5',n:'unconsciously = 无意识地；imitate = 模仿。24题正确项正是“不自觉发生”。',tag:'24题'},
+{w:'unconsciously',p:'adv.',m:'无意识地；不自觉地',q:'24',s:'We unconsciously imitate the behavior we see every day.',src:'Text 1, Para. 5',n:'这是 24 题的承重词，和选项 occurs without our realizing it 对应。',tag:'24题'},
+{w:'bureaucrat',p:'n.',m:'官僚；政府官员',q:'25',s:'Far less certain, however, is how successfully experts and bureaucrats can select our peer groups and steer their activities in virtuous directions.',src:'Text 1, Para. 6',n:'bureaucrat 不是“普通工作人员”，这里指专家和官僚试图从外部引导群体。',tag:'25题'},
+{w:'virtuous',p:'adj.',m:'有道德的；正当的；善的',q:'25',s:'Far less certain, however, is how successfully experts and bureaucrats can select our peer groups and steer their activities in virtuous directions.',src:'Text 1, Para. 6',n:'virtuous directions = 正向/有益的方向；但作者怀疑的是 steer 是否成功。',tag:'25题'},
+{w:'engineer',p:'v.',m:'精心设计；策划；操控',q:'25',s:'And that\'s the problem with a social cure engineered from the outside: in the real world, as in school, we insist on choosing our own friends.',src:'Text 1, Para. 6',n:'engineered from the outside 不是“工程化制造”字面义，而是从外部设计出来。',tag:'25题'},
+{w:'steer',p:'v.',m:'引导；操控方向',q:'25',s:'Far less certain, however, is how successfully experts and bureaucrats can select our peer groups and steer their activities in virtuous directions.',src:'Text 1, Para. 6',n:'steer activities = 引导活动走向；和 select our peer groups 并列。',tag:'25题'},
+{w:'obstacle',p:'n.',m:'障碍；阻碍',q:'21',s:'It usually leads to no good - drinking, drugs and casual sex.',src:'Text 1, Para. 1',n:'选项 C 的 obstacle 是“阻碍”；但第一段明确说 peer pressure 通常导致不良行为，对应 D。',tag:'21题'},
+{w:'stimulus',p:'n.',m:'刺激；促进因素；诱因',q:'21',s:'That whispered message, half invitation and half forcing, is what most of us think of when we hear the words peer pressure.',src:'Text 1, Para. 1',n:'stimulus 是促使某事发生的刺激因素；不要和 force 的“强迫”混在一起。',tag:'21题'},
+{w:'undesirable',p:'adj.',m:'不受欢迎的；不理想的；不良的',q:'21',s:'It usually leads to no good - drinking, drugs and casual sex.',src:'Text 1, Para. 1',n:'undesirable = not wanted / not good；比单纯 bad 更像“不可取的”。',tag:'21题'}
+];
+const KEY='kaoyan-2012-a-options-v1';let marks=JSON.parse(localStorage.getItem(KEY)||'{}');let order=WORDS.map((_,i)=>i),pos=0,onlyUnmarked=false;
+const $=id=>document.getElementById(id);function save(){localStorage.setItem(KEY,JSON.stringify(marks));renderStats();renderList()}
+function current(){return WORDS[order[pos]]}function render(){let x=current();$('counter').textContent=`${pos+1} / ${order.length}`;$('word').textContent=x.w;$('pos').textContent=x.p;$('meaning').textContent=x.m;$('example').textContent=x.s;$('source').textContent=x.src;$('note').textContent=x.n;$('questionTag').innerHTML=`<span class="tag">${x.tag}</span>`;$('card').classList.remove('revealed');document.querySelectorAll('.mark').forEach(b=>b.classList.toggle('active',marks[x.w]===b.dataset.mark));}
+function renderStats(){let c={bad:0,vague:0,good:0};Object.values(marks).forEach(v=>c[v]++);$('stats').innerHTML=`<span class="pill">总计 <b>${WORDS.length}</b></span><span class="pill">不会 <b>${c.bad}</b></span><span class="pill">不稳 <b>${c.vague}</b></span><span class="pill">会 <b>${c.good}</b></span><span class="pill">未标 <b>${WORDS.length-c.bad-c.vague-c.good}</b></span>`}
+function renderList(){let html=WORDS.map((x,i)=>`<div class="item ${marks[x.w]||''}" data-i="${i}"><b>${x.w}</b><small>${x.tag} · ${x.p}</small></div>`).join('');$('list').innerHTML=html;document.querySelectorAll('.item').forEach(el=>el.onclick=()=>{let i=Number(el.dataset.i);order=[i,...order.filter(j=>j!==i)];pos=0;render()})}
+function next(){if(pos<order.length-1)pos++;else pos=0;render()}function mark(v){marks[current().w]=v;save();next()}
+$('card').onclick=e=>{if(e.target.closest('.masked'))$('card').classList.toggle('revealed')};document.querySelectorAll('.mark').forEach(b=>b.onclick=()=>mark(b.dataset.mark));$('shuffle').onclick=()=>{order.sort(()=>Math.random()-.5);pos=0;render()};$('unmarked').onclick=()=>{order=WORDS.map((x,i)=>i).filter(i=>!marks[WORDS[i].w]);onlyUnmarked=true;pos=0;if(!order.length){alert('已经全部标记过了');order=WORDS.map((_,i)=>i)}render()};$('all').onclick=()=>{order=WORDS.map((_,i)=>i);pos=0;render()};$('export').onclick=()=>{let out=WORDS.map(x=>({word:x.w,status:marks[x.w]||'未标'}));navigator.clipboard?.writeText(JSON.stringify(out,null,2));alert('已复制标记 JSON；也可在浏览器控制台读取 localStorage。')};document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='1')mark('bad');else if(e.key==='2')mark('vague');else if(e.key==='3')mark('good');else if(e.code==='Space'){e.preventDefault();$('card').classList.toggle('revealed')}else if(e.key==='Enter'||e.key==='ArrowRight')next();else if(e.key==='ArrowLeft'){pos=(pos-1+order.length)%order.length;render()}else if(e.key.toLowerCase()==='r'){$('shuffle').click()}});renderStats();renderList();render();
+</script>
+</body>
+</html>

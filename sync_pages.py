@@ -18,7 +18,15 @@ ASSET_DIRS = [
 # 总入口（不依赖 assets）
 ENTRY = r"00_AI\00_页面总入口.html"
 # 自包含页（不引 _html_assets，需要显式登记才会同步）
-EXTRA = [r"00_AI\00_今日状态.html"]
+EXTRA = [r"00_AI\00_今日状态.html", r"04_英语\06_词汇速标\2012_Text1_选项词速标.html"]
+# 网页章节页链接的复合式 Markdown 导图
+COMPOSITE_FILES = []
+for _p in SRC.rglob("*_复合式导图.md"):
+    if "Agent" not in _p.parts:
+        COMPOSITE_FILES.append(_p.relative_to(SRC))
+_index = Path(r"00_AI\导图索引_gogoga.md")
+if (SRC / _index).exists():
+    COMPOSITE_FILES.append(_index)
 
 def main():
     if not SRC.is_dir():
@@ -95,6 +103,15 @@ def main():
     print(f"真题 PDF {pdf_copied} 个已复制")
 
     print(f"页面 {copied} 个已复制到 {DST}")
+    md_copied = 0
+    for rel in sorted(set(COMPOSITE_FILES)):
+        s = SRC / rel
+        d = DST / rel
+        if s.exists():
+            d.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(s, d)
+            md_copied += 1
+    print(f"复合式 Markdown 导图 {md_copied} 个已复制")
 
     # 3. 校验：每个页面的 assets 引用在目标里都能解析
     missing = []
